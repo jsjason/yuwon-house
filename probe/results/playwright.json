@@ -1,0 +1,22 @@
+{
+  "steps": [
+    {
+      "name": "page_load",
+      "ok": true,
+      "result": {
+        "status": 200,
+        "url": "https://fin.land.naver.com/map?tradeTypes=A1-B1&realEstateTypes=A01-A04-B01&center=3zhF48-2AM354&zoom=15",
+        "title": "Npay 부동산 매물지도",
+        "body": "본문 바로가기\n페이 서비스메뉴 바로가기\n메뉴 접기\n네이버\n네이버페이\n부동산\n단지, 주소, 지하철, 초등학교 검색\n페이 서비스메뉴\n금융\n포인트\n결제\n증권\n부동산\n현재 페이지\n중개사센터\n신규 서비스\n사용자 링크\n로그인\n서비스 더보기\n홈\n관심부동산\n토론\n인테리어\n분양ㆍ임대\n뉴스\n우리집\n대출ㆍ보증\n상담내역\n공지사항\n지역 선택\n매물필터\n전체\n매매, 전세\n아파트, 재건축, 아파트 분양권\n가격\n면적\n단지정보\n역세권\n매물보기 조건\n방/욕실\n층/방향\n사용승인일\n관리비\n계약조건\n시설/구조\n다음\n매물\n단지\n실거래가\n평\n교육\n편의\n개발\n중개\n거리뷰\n지도"
+      },
+      "sec": 6.0
+    },
+    {
+      "name": "search_complex",
+      "ok": false,
+      "error": "RuntimeError: 네이버 /search/autocomplete/complexes 요청 실패: Error: Page.evaluate: TypeError: Failed to fetch (fin.land.naver.com)\n    at https://property.pstatic.net/property-web/_next/static/chunks/23bgb_89egw5w.js:7:37220\n   ",
+      "trace": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/yuwon-house/yuwon-house/nlm/fin_browser.py\", line 48, in call\n    return fut.result(timeout=timeout)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\", line 460, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/concurrent/futures/_base.py\", line 402, in __get_result\n    raise self._exception\nRuntimeError: 네이버 /search/autocomplete/complexes 요청 실패: Error: Page.evaluate: TypeError: Failed to fetch (fin.land.naver.com)\n    at https://property.pstatic.net/property-web/_next/static/chunks/23bgb_89egw5w.js:7:37220\n   \n",
+      "sec": 21.4
+    }
+  ]
+}
