@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.yuwon-house.report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/jsjason/wokr/yuwon-house/scripts/run.sh</string>
+  </array>
+  <!-- 08:30 / 14:00 / 19:00 (Mac 시간대 기준). 잠들어 있어 놓친 회차는 깨어나면 한 번 실행 -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key>
+  <string>/Users/jsjason/Library/Logs/yuwon-house.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jsjason/Library/Logs/yuwon-house.log</string>
+</dict>
+</plist>

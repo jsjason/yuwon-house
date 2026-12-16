@@ -1,0 +1,23 @@
+# 감시 대상. 단지를 추가하려면 [[complex]] 블록을 하나 더 붙인다.
+# complex_no 는 네이버 부동산 단지 번호 (fin.land.naver.com/complexes/<번호>).
+
+[settings]
+trade_type = "A1"     # A1=매매
+price_min = 130000    # 관심 가격대 (만원) — 신규/사라짐/가격변동은 이 범위만 보고
+price_max = 150000
+# 추세(호가·시세)는 범위 밖 평형도 기록한다.
+
+[[complex]]
+name = "까치마을주공2단지"
+complex_no = "1382"
+area = "미금"
+
+[[complex]]
+name = "탑경남"
+complex_no = "2872"
+area = "야탑"
+
+[[complex]]
+name = "탑선경"
+complex_no = "2876"
+area = "야탑"

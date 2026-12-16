@@ -1,0 +1,14 @@
+[project]
+name = "yuwon-house"
+version = "0.1.0"
+description = "관심 아파트 매물 변동·추세 정기 보고서"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=1.0",
+    "requests>=2.31",
+    # naver-land-mcp 와 같은 버전이어야 이미 받아 둔 Chromium 을 같이 쓴다
+    "playwright==1.61.0",
+]
+
+[tool.uv]
+package = false
