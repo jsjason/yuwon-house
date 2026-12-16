@@ -17,7 +17,8 @@ fi
 
 git pull -q --rebase origin main || echo "git pull 실패 — 계속 진행"
 
-uv run -q python -m collector.collect
+# 예약 깨우기 직후 다시 잠들어 수집이 끊기지 않게, 실행하는 동안만 잠자기 방지
+caffeinate -i uv run -q python -m collector.collect
 status=$?
 
 git add data reports
