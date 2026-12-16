@@ -114,7 +114,9 @@ def build(run: dict, bases: dict, history: list[dict]) -> dict:
 
         out["complexes"].append({"no": no, "name": name, "area": cx.get("area", ""), "ok": cx.get("ok"),
                                  "changes": changes, "day_counts": day_counts, "new_deals": new_deals, "rows": rows,
-                                 "in_range": sum(1 for l in cur or [] if l.get("price") and lo <= l["price"] <= hi)})
+                                 "in_range": sum(1 for l in cur or [] if l.get("price") and lo <= l["price"] <= hi),
+                                 "cheapest": [_brief(l) for l in sorted((l for l in cur or [] if l.get("price") and lo <= l["price"] <= hi),
+                                                                        key=lambda l: l["price"])[:5]]})
 
     out["llm_payload"] = _payload(out)
     return out
@@ -131,6 +133,7 @@ def _payload(d: dict) -> dict:
         ch = c["changes"]
         cxs.append({
             "단지": c["name"], "지역": c["area"], "수집성공": c["ok"], "관심가격대매물수": c["in_range"],
+            "관심가격대_최저가매물": c["cheapest"],
             "직전대비": None if ch is None else {
                 "신규": [_brief(x) for x in ch["new"]], "사라짐": [_brief(x) for x in ch["gone"]],
                 "가격변동": [{"이전": a["price"], "현재": b["price"], **_brief(b)} for a, b in ch["changed"]],
