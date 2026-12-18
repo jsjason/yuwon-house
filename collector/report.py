@@ -8,6 +8,7 @@ from collector.collect import area_stats, latest_market
 from collector.compare import diff, filter_range
 
 MAX_ROWS = 12  # 변동 표 최대 행 수 (1페이지 유지)
+M2_PER_PYEONG = 3.3058
 WEEKDAY = "월화수목금토일"
 
 
@@ -17,6 +18,23 @@ def eok(p: int | None) -> str:
     return f"{p / 10000:.2f}".rstrip("0").rstrip(".") + "억"
 
 
+def pyeong(m2: float | None) -> float | None:
+    return round(m2 / M2_PER_PYEONG, 1) if m2 else None
+
+
+def price_per_pyeong(l: dict) -> int | None:
+    """평단가 (만원/평) — 네이버와 같이 공급면적 기준."""
+    py = pyeong(l.get("area1"))
+    return int(round(l["price"] / py)) if py and l.get("price") else None
+
+
+def area_text(l: dict) -> str:
+    sp, ep = pyeong(l.get("area1")), pyeong(l.get("area2"))
+    if sp and ep:
+        return f"{sp:g}평 (전용 {ep:g}평)"
+    return f"전용 {ep:g}평" if ep else "—"
+
+
 def delta(a: int | None, b: int | None, unit: str = "price") -> str:
     if a is None or b is None:
         return "—"
@@ -24,7 +42,8 @@ def delta(a: int | None, b: int | None, unit: str = "price") -> str:
     if d == 0:
         return "0"
     if unit == "price":
-        return ("+" if d > 0 else "−") + f"{abs(d):,}만"
+        sign = "+" if d > 0 else "−"
+        return sign + (eok(abs(d)) if abs(d) >= 10000 else f"{abs(d):,}만")
     return f"{d:+d}"
 
 
@@ -108,6 +127,7 @@ def build(run: dict, bases: dict, history: list[dict]) -> dict:
                 "min": st["min"] if st else None, "median": st["median"] if st else None,
                 "min_d1": delta(st["min"] if st else None, day_st.get(a, {}).get("min")),
                 "min_d7": delta(st["min"] if st else None, wk_st.get(a, {}).get("min")),
+                "supply": py.get("supplyArea"),
                 "kb_avg": kb.get("dealAvg"), "kb_basis": py.get("kbPriceBasis") or py.get("marketPriceBasis"),
                 "deal": deal,
             })
@@ -123,7 +143,9 @@ def build(run: dict, bases: dict, history: list[dict]) -> dict:
 
 
 def _brief(l: dict) -> dict:
-    return {k: l.get(k) for k in ("building", "floor", "area2", "price", "direction", "desc", "realtors")}
+    b = {k: l.get(k) for k in ("building", "floor", "area2", "price", "direction", "desc", "realtors")}
+    b.update({"공급평": pyeong(l.get("area1")), "전용평": pyeong(l.get("area2")), "평단가_만원": price_per_pyeong(l)})
+    return b
 
 
 def _payload(d: dict) -> dict:
@@ -153,7 +175,8 @@ def _row(kind: str, cname: str, l: dict, price: str, note: str = "") -> str:
     desc = (l.get("desc") or "")[:28]
     extra = " · ".join(x for x in (note, desc, f"중개 {l['realtors']}곳" if (l.get("realtors") or 1) > 1 else "") if x)
     link = f"[보기]({l['url']})" if l.get("url") else ""
-    return f"| {kind} | {cname} | {where} | {l.get('area2') or '—'}㎡ | {price} | {extra} {link} |"
+    ppp = price_per_pyeong(l)
+    return f"| {kind} | {cname} | {where} | {area_text(l)} | {price} | {f'{ppp:,}만' if ppp else '—'} | {extra} {link} |"
 
 
 def render(d: dict) -> str:
@@ -192,7 +215,7 @@ def render(d: dict) -> str:
     elif not rows:
         lines.append("변동 없음.")
     else:
-        lines += ["| 구분 | 단지 | 동·층 | 전용 | 가격 | 메모 |", "|---|---|---|---|---|---|", *rows[:MAX_ROWS]]
+        lines += ["| 구분 | 단지 | 동·층 | 면적 | 가격 | 평단가 | 메모 |", "|---|---|---|---|---|---|---|", *rows[:MAX_ROWS]]
         if total > MAX_ROWS:
             lines.append(f"\n_외 {total - MAX_ROWS}건 — 원본: `data/runs/`_")
     day = [f"{c['name']} 신규 {c['day_counts']['new']}·사라짐 {c['day_counts']['gone']}·가격변동 {c['day_counts']['changed']}"
@@ -201,17 +224,19 @@ def render(d: dict) -> str:
         lines += ["", f"**24시간 전 대비:** {' / '.join(day)}"]
 
     lines += ["", "## 평형별 호가 추세", "",
-              "| 단지 | 전용 (타입) | 매물 (24h) | 최저 호가 | 24h | 7일 | 중앙 호가 | 시세 평균 | 최근 실거래 |",
+              "| 단지 | 전용 · 평형 | 매물 (24h) | 최저 호가 | 24h | 7일 | 중앙 호가 | 시세 평균 | 최근 실거래 |",
               "|---|---|---|---|---|---|---|---|---|"]
     for c in d["complexes"]:
         for r in c["rows"]:
-            t = f" ({r['type']}, 방{r['rooms']})" if r["type"] else ""
+            sp = pyeong(r["supply"])
+            t = f" · {sp:.0f}평형" if sp else ""
+            t += f" (방{r['rooms']})" if r["rooms"] else ""
             deal = r["deal"]
             deal_s = f"{eok(deal['price'])} ({deal['date'][2:]}, {deal['floor']}층)" if deal else "—"
             lines.append(f"| {c['name']} | {r['area']}㎡{t} | {r['count']} ({r['count_d1']}) | {eok(r['min'])} | {r['min_d1']} | {r['min_d7']}"
                          f" | {eok(r['median'])} | {eok(r['kb_avg'])} | {deal_s} |")
     basis = {r["kb_basis"] for c in d["complexes"] for r in c["rows"] if r["kb_basis"]}
-    lines.append(f"\n_시세 평균은 KB(없으면 한국부동산원), 기준일 {', '.join(sorted(basis)) or '—'}. 호가는 관심 가격대와 무관하게 전체 매물 기준._")
+    lines.append(f"\n_시세 평균은 KB(없으면 한국부동산원), 기준일 {', '.join(sorted(basis)) or '—'}. 호가는 관심 가격대와 무관하게 전체 매물 기준. 평형·평단가는 공급면적 기준 (1평 = 3.3058㎡)._")
 
     deals = [f"{c['name']} {x['area']}㎡ {eok(x['price'])} ({x['date']}, {x['floor']}층)" for c in d["complexes"] for x in c["new_deals"]]
     if deals:
