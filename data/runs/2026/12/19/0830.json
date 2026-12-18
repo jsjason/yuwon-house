@@ -1,0 +1,2439 @@
+{
+ "ts": "2026-12-19T08:30:00+09:00",
+ "settings": {
+  "trade_type": "A1",
+  "price_min": 130000,
+  "price_max": 150000
+ },
+ "complexes": {
+  "1382": {
+   "name": "까치마을주공2단지",
+   "area": "미금",
+   "ok": true,
+   "listings": [
+    {
+     "articleNo": "2667937399",
+     "building": "201",
+     "floorNum": 10,
+     "floor": "10/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 150000,
+     "direction": "서향",
+     "desc": "24. 착한매매. 최근특올수리.  전망굿. 입주",
+     "confirmed": "20261214",
+     "realtors": 8,
+     "url": "https://fin.land.naver.com/articles/2667937399"
+    },
+    {
+     "articleNo": "2667536103",
+     "building": "203",
+     "floorNum": 25,
+     "floor": "25/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 155000,
+     "direction": "남향",
+     "desc": "올수리. 3월입주. 전망굿",
+     "confirmed": "20261211",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2667536103"
+    },
+    {
+     "articleNo": "2667537395",
+     "building": "209",
+     "floorNum": 10,
+     "floor": "10/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 160000,
+     "direction": "남향",
+     "desc": "전체특올수리. 샤시포함. 세안고매매",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667537395"
+    },
+    {
+     "articleNo": "2668321365",
+     "building": "203",
+     "floorNum": null,
+     "floor": "중/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "샷시포함특올수리,정상,용적률150,대지지분12.7투자굿",
+     "confirmed": "20261216",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668321365"
+    },
+    {
+     "articleNo": "2666998016",
+     "building": "201",
+     "floorNum": 1,
+     "floor": "1/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 143000,
+     "direction": "서향",
+     "desc": "샷시까지특올수리,  늦은잔금가능, 정원같은전망",
+     "confirmed": "20261209",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666998016"
+    },
+    {
+     "articleNo": "2669009127",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 140000,
+     "direction": "동향",
+     "desc": "21 입주가능 전망좋은 집 화장실포함 올수리",
+     "confirmed": "20261218",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2669009127"
+    },
+    {
+     "articleNo": "2668869151",
+     "building": "202",
+     "floorNum": 13,
+     "floor": "13/20",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "정남향,투자와거주모두좋음,정상",
+     "confirmed": "20261218",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668869151"
+    },
+    {
+     "articleNo": "2669023913",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 138000,
+     "direction": "동향",
+     "desc": "21 급.방2화1.재건축 투자굿.교통편리",
+     "confirmed": "20261218",
+     "realtors": 9,
+     "url": "https://fin.land.naver.com/articles/2669023913"
+    },
+    {
+     "articleNo": "2668931160",
+     "building": "201",
+     "floorNum": 18,
+     "floor": "18/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "급매. 입주가능. 수리기간 협의가능. 남향 전망굿.미금역 신분당선",
+     "confirmed": "20261218",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2668931160"
+    },
+    {
+     "articleNo": "2666705561",
+     "building": "203",
+     "floorNum": 22,
+     "floor": "22/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 160000,
+     "direction": "남향",
+     "desc": "정남향, 전망최고, 신분당선역세권, 초중고도보5분, 세안고",
+     "confirmed": "20261208",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666705561"
+    },
+    {
+     "articleNo": "2668749497",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 150000,
+     "direction": "동향",
+     "desc": "미금초 불곡중 불곡고 근접한 집 깨끗한집 정상입주 불곡산 전망",
+     "confirmed": "20261217",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668749497"
+    },
+    {
+     "articleNo": "2668757509",
+     "building": "205",
+     "floorNum": 4,
+     "floor": "4/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 152000,
+     "direction": "동향",
+     "desc": "방3 최근특올수리 정상입주 미금역도보이용 초중고인접 입주협의",
+     "confirmed": "20261217",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668757509"
+    },
+    {
+     "articleNo": "2668749558",
+     "building": "209",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 164000,
+     "direction": "남향",
+     "desc": "남향 올수리된집 전망좋고 미금역 더블역세권인 집",
+     "confirmed": "20261217",
+     "realtors": 6,
+     "url": "https://fin.land.naver.com/articles/2668749558"
+    },
+    {
+     "articleNo": "2668771969",
+     "building": "203",
+     "floorNum": 6,
+     "floor": "6/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "예전 샷시포함수리됨, 남향,2월말 입주 협의 가능합니다",
+     "confirmed": "20261217",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2668771969"
+    },
+    {
+     "articleNo": "2668203142",
+     "building": "201",
+     "floorNum": 25,
+     "floor": "25/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 160000,
+     "direction": "남향",
+     "desc": "특올수리샷시포함 남향전망굳 좋은라인 미금역세권 교육교통환경 최고",
+     "confirmed": "20261215",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668203142"
+    },
+    {
+     "articleNo": "2668188174",
+     "building": "201",
+     "floorNum": 11,
+     "floor": "11/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "",
+     "confirmed": "20261215",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668188174"
+    },
+    {
+     "articleNo": "2668183364",
+     "building": "207",
+     "floorNum": 2,
+     "floor": "2/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 150000,
+     "direction": "남향",
+     "desc": "24 급매 남향 수리 정상  통합재건축추진중 대지지분14.8P",
+     "confirmed": "20261215",
+     "realtors": 5,
+     "url": "https://fin.land.naver.com/articles/2668183364"
+    },
+    {
+     "articleNo": "2667664645",
+     "building": "205",
+     "floorNum": 2,
+     "floor": "2/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 150000,
+     "direction": "남향",
+     "desc": "샷시포함올수리",
+     "confirmed": "20261212",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667664645"
+    },
+    {
+     "articleNo": "2668911486",
+     "building": "201",
+     "floorNum": null,
+     "floor": "저/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 149900,
+     "direction": "남향",
+     "desc": "정상입주, 특올수리 남향",
+     "confirmed": "20261218",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668911486"
+    },
+    {
+     "articleNo": "2665040542",
+     "building": "209",
+     "floorNum": 7,
+     "floor": "7/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 160000,
+     "direction": "남향",
+     "desc": "샷시포함.특올수리. 정남향. 입주가. 전망짱",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665040542"
+    },
+    {
+     "articleNo": "2668321543",
+     "building": "201",
+     "floorNum": null,
+     "floor": "고/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "남향,세안고",
+     "confirmed": "20261216",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668321543"
+    },
+    {
+     "articleNo": "2666912666",
+     "building": "202",
+     "floorNum": 6,
+     "floor": "6/20",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "샷시포함 특올수리. 정상입주. 전망굿. 신분당선 미금역세권",
+     "confirmed": "20261209",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2666912666"
+    },
+    {
+     "articleNo": "2667799969",
+     "building": "204",
+     "floorNum": null,
+     "floor": "중/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 164000,
+     "direction": "남향",
+     "desc": "방3  세안고매매 올수리 미금역도보이용 초중고인접 남향",
+     "confirmed": "20261214",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667799969"
+    },
+    {
+     "articleNo": "2666521804",
+     "building": "205",
+     "floorNum": 4,
+     "floor": "4/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 152000,
+     "direction": "동향",
+     "desc": "특올수리 학군우수 채광좋음 재건축 더블역세권",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666521804"
+    },
+    {
+     "articleNo": "2666783431",
+     "building": "201",
+     "floorNum": 21,
+     "floor": "21/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 150000,
+     "direction": "남향",
+     "desc": "최근내부특올수리 세안고28.2 환상적인전망 매도인대출가능 재건축호재",
+     "confirmed": "20261208",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666783431"
+    },
+    {
+     "articleNo": "2666343966",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 138000,
+     "direction": "동향",
+     "desc": "급매 정상입주 아주깨끗 불곡산전망 굿 학군우수 생활편리 재건축",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666343966"
+    },
+    {
+     "articleNo": "2666550003",
+     "building": "203",
+     "floorNum": 16,
+     "floor": "16/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 165000,
+     "direction": "남향",
+     "desc": "방3 특올수리 정상입주 미금역도보이용 초중고인접",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666550003"
+    },
+    {
+     "articleNo": "2667367729",
+     "building": "204",
+     "floorNum": null,
+     "floor": "중/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 163000,
+     "direction": "남향",
+     "desc": "27.04 입주, 세안고 매매, 역세권, 초중고 아파트",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667367729"
+    },
+    {
+     "articleNo": "2665170019",
+     "building": "203",
+     "floorNum": 13,
+     "floor": "13/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 150000,
+     "direction": "남향",
+     "desc": "샷시포함 특올수리. 정상입주가능. 정남향. 전망굿. 신분당선 미금역세권.",
+     "confirmed": "20261201",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665170019"
+    },
+    {
+     "articleNo": "2664137479",
+     "building": "205",
+     "floorNum": 4,
+     "floor": "4/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 152000,
+     "direction": "남향",
+     "desc": "동향.  착한매매. 최근특올수리",
+     "confirmed": "20261126",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664137479"
+    },
+    {
+     "articleNo": "2666494354",
+     "building": "203",
+     "floorNum": null,
+     "floor": "중/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "샷시특올수리,정상,미금역더블역세권도보12분,초중고도보5분,광역버스편리",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666494354"
+    },
+    {
+     "articleNo": "2664883381",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 138000,
+     "direction": "동향",
+     "desc": "전망굿  정상입주  주인거주",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664883381"
+    },
+    {
+     "articleNo": "2664781431",
+     "building": "208",
+     "floorNum": 8,
+     "floor": "8/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 138000,
+     "direction": "남향",
+     "desc": "21p, 급매, 집보기 쉬워요, 재건축 완벽안내, 정상입주, 미금역세권",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664781431"
+    },
+    {
+     "articleNo": "2664907890",
+     "building": "203",
+     "floorNum": 6,
+     "floor": "6/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "샷시 포함 특올수리 학군우수 재건축 채광좋음 남향 더블역세권",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664907890"
+    },
+    {
+     "articleNo": "2664755755",
+     "building": "207",
+     "floorNum": 2,
+     "floor": "2/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 153000,
+     "direction": "남향",
+     "desc": "급매 올수리 판상형 남향 학군우수 생활편리 재건축 더블역세권",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664755755"
+    },
+    {
+     "articleNo": "2665686725",
+     "building": "208",
+     "floorNum": null,
+     "floor": "고/10",
+     "area2": 49.36,
+     "area1": 69.15,
+     "price": 150000,
+     "direction": "동향",
+     "desc": "전망굿 씽크대 신발장 수리됨  월세안고 5천안고",
+     "confirmed": "20261203",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665686725"
+    },
+    {
+     "articleNo": "2664329563",
+     "building": "201",
+     "floorNum": 18,
+     "floor": "18/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "남향  트인전망  정상입주  잔금전수리기간협의",
+     "confirmed": "20261126",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2664329563"
+    },
+    {
+     "articleNo": "2664040848",
+     "building": "201",
+     "floorNum": 10,
+     "floor": "10/25",
+     "area2": 59.98,
+     "area1": 80.64,
+     "price": 158000,
+     "direction": "서향",
+     "desc": "최근 특올수리. 정상입주. 전망굿.용적률낮고 지분큼. 미금역 신분당선",
+     "confirmed": "20261125",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664040848"
+    },
+    {
+     "articleNo": "2663664220",
+     "building": "202",
+     "floorNum": 12,
+     "floor": "12/20",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "남향  샷시포함올수리  정상입주  전망굿",
+     "confirmed": "20261123",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2663664220"
+    },
+    {
+     "articleNo": "2664559716",
+     "building": "207",
+     "floorNum": null,
+     "floor": "저/10",
+     "area2": 58.14,
+     "area1": 81.15,
+     "price": 153000,
+     "direction": "남향",
+     "desc": "급매. 27년4월 입주가. 용적률 낮음 재건축 선호.미금역 신분당선",
+     "confirmed": "20261128",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664559716"
+    },
+    {
+     "articleNo": "2663074948",
+     "building": "201",
+     "floorNum": null,
+     "floor": "중/25",
+     "area2": 49.67,
+     "area1": 66.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "",
+     "confirmed": "20261120",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2663074948"
+    }
+   ],
+   "market": {
+    "pyeongs": [
+     {
+      "pyeongName": "66",
+      "exclusiveArea": 49.67,
+      "supplyArea": 66.78,
+      "roomCnt": 2,
+      "bathroomCnt": 1,
+      "householdCount": 134,
+      "marketPrice": {
+       "dealLow": 118000,
+       "dealHigh": 134000,
+       "dealAvg": 126000,
+       "leaseLow": 43000,
+       "leaseHigh": 49000,
+       "leaseAvg": 46000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 130000,
+       "dealHigh": 141500,
+       "dealAvg": 135500,
+       "leaseLow": 47500,
+       "leaseHigh": 50500,
+       "leaseAvg": 49500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-12-12",
+        "price": 144000,
+        "floor": 12
+       },
+       {
+        "date": "2026-11-14",
+        "price": 146000,
+        "floor": 12
+       },
+       {
+        "date": "2026-06-10",
+        "price": 129500,
+        "floor": 17
+       },
+       {
+        "date": "2026-04-06",
+        "price": 125000,
+        "floor": 6
+       }
+      ]
+     },
+     {
+      "pyeongName": "69",
+      "exclusiveArea": 49.36,
+      "supplyArea": 69.15,
+      "roomCnt": 2,
+      "bathroomCnt": 1,
+      "householdCount": 59,
+      "marketPrice": {
+       "dealLow": 118000,
+       "dealHigh": 134000,
+       "dealAvg": 126000,
+       "leaseLow": 43000,
+       "leaseHigh": 49000,
+       "leaseAvg": 46000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 130000,
+       "dealHigh": 141500,
+       "dealAvg": 135500,
+       "leaseLow": 47500,
+       "leaseHigh": 50500,
+       "leaseAvg": 49500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-08",
+        "price": 135670,
+        "floor": 7
+       },
+       {
+        "date": "2026-05-05",
+        "price": 78000,
+        "floor": 7
+       },
+       {
+        "date": "2025-12-03",
+        "price": 110000,
+        "floor": 3
+       },
+       {
+        "date": "2025-10-15",
+        "price": 101000,
+        "floor": 2
+       },
+       {
+        "date": "2025-09-06",
+        "price": 96000,
+        "floor": 9
+       }
+      ]
+     },
+     {
+      "pyeongName": "80",
+      "exclusiveArea": 59.98,
+      "supplyArea": 80.64,
+      "roomCnt": 3,
+      "bathroomCnt": 1,
+      "householdCount": 280,
+      "marketPrice": {
+       "dealLow": 140000,
+       "dealHigh": 155000,
+       "dealAvg": 147500,
+       "leaseLow": 47000,
+       "leaseHigh": 54000,
+       "leaseAvg": 50500
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 140000,
+       "dealHigh": 157500,
+       "dealAvg": 147500,
+       "leaseLow": 52000,
+       "leaseHigh": 57000,
+       "leaseAvg": 55000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-12-05",
+        "price": 101000,
+        "floor": 17
+       },
+       {
+        "date": "2026-06-17",
+        "price": 154000,
+        "floor": 19
+       },
+       {
+        "date": "2026-05-23",
+        "price": 148000,
+        "floor": 8
+       },
+       {
+        "date": "2026-04-22",
+        "price": 147500,
+        "floor": 8
+       },
+       {
+        "date": "2026-02-21",
+        "price": 144700,
+        "floor": 7
+       }
+      ]
+     },
+     {
+      "pyeongName": "81",
+      "exclusiveArea": 58.14,
+      "supplyArea": 81.15,
+      "roomCnt": 3,
+      "bathroomCnt": 1,
+      "householdCount": 295,
+      "marketPrice": {
+       "dealLow": 140000,
+       "dealHigh": 155000,
+       "dealAvg": 147500,
+       "leaseLow": 47000,
+       "leaseHigh": 54000,
+       "leaseAvg": 50500
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 137500,
+       "dealHigh": 155000,
+       "dealAvg": 145000,
+       "leaseLow": 51000,
+       "leaseHigh": 56000,
+       "leaseAvg": 53500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-11-02",
+        "price": 153000,
+        "floor": 3
+       },
+       {
+        "date": "2026-10-07",
+        "price": 155500,
+        "floor": 6
+       },
+       {
+        "date": "2026-09-16",
+        "price": 150000,
+        "floor": 10
+       },
+       {
+        "date": "2026-08-07",
+        "price": 152000,
+        "floor": 3
+       },
+       {
+        "date": "2026-07-06",
+        "price": 150000,
+        "floor": 5
+       }
+      ]
+     }
+    ],
+    "totalHouseholds": 768
+   }
+  },
+  "2872": {
+   "name": "탑경남",
+   "area": "야탑",
+   "ok": true,
+   "listings": [
+    {
+     "articleNo": "2668550651",
+     "building": "716",
+     "floorNum": 20,
+     "floor": "20/23",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 190000,
+     "direction": "남향",
+     "desc": "시원시원 뻥뚤린 전망, 주인거주 상태굿 입주협의",
+     "confirmed": "20261217",
+     "realtors": 8,
+     "url": "https://fin.land.naver.com/articles/2668550651"
+    },
+    {
+     "articleNo": "2668800030",
+     "building": "704",
+     "floorNum": 12,
+     "floor": "12/16",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 155000,
+     "direction": "동향",
+     "desc": "27샤시포함올수리.이매중.밝고트인라인",
+     "confirmed": "20261218",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668800030"
+    },
+    {
+     "articleNo": "2668821482",
+     "building": "704",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 145000,
+     "direction": "동향",
+     "desc": "27 샤시등올수리 입주민만족도최고 이매학군 입주",
+     "confirmed": "20261218",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2668821482"
+    },
+    {
+     "articleNo": "2668881276",
+     "building": "707",
+     "floorNum": 14,
+     "floor": "14/19",
+     "area2": 114.93,
+     "area1": 140.28,
+     "price": 180000,
+     "direction": "남향",
+     "desc": "남향로얄동전망굿.샷시최근교체,내부깨끗,정상,이매중학군.야탑역세",
+     "confirmed": "20261218",
+     "realtors": 5,
+     "url": "https://fin.land.naver.com/articles/2668881276"
+    },
+    {
+     "articleNo": "2668821764",
+     "building": "706",
+     "floorNum": 13,
+     "floor": "13/16",
+     "area2": 84.91,
+     "area1": 106.15,
+     "price": 180000,
+     "direction": "동향",
+     "desc": "32 확장특올수리  전망학군ok  27.07.07만기",
+     "confirmed": "20261218",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668821764"
+    },
+    {
+     "articleNo": "2668576037",
+     "building": "715",
+     "floorNum": 3,
+     "floor": "3/23",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 185000,
+     "direction": "남향",
+     "desc": "샷시포함 올수리,정상입주,야탑역세권,녹색정원 전망 좋아요,조용하고 밝은집",
+     "confirmed": "20261217",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668576037"
+    },
+    {
+     "articleNo": "2668676112",
+     "building": "710",
+     "floorNum": 2,
+     "floor": "2/23",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 178000,
+     "direction": "남향",
+     "desc": "49 급 남향 조정가 내부올수리 이매중학군 정상입주",
+     "confirmed": "20261217",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2668676112"
+    },
+    {
+     "articleNo": "2668111947",
+     "building": "715",
+     "floorNum": 4,
+     "floor": "4/23",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 178000,
+     "direction": "남향",
+     "desc": "49 로열동전망ok 샤시등올수리  주인거주 정상입주",
+     "confirmed": "20261215",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668111947"
+    },
+    {
+     "articleNo": "2668147706",
+     "building": "716",
+     "floorNum": 22,
+     "floor": "22/23",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 195000,
+     "direction": "남향",
+     "desc": "49사계절 앞산전망 좋은동.올수리.정상입주",
+     "confirmed": "20261215",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668147706"
+    },
+    {
+     "articleNo": "2668345589",
+     "building": "703",
+     "floorNum": 14,
+     "floor": "14/15",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 162000,
+     "direction": "남향",
+     "desc": "최근샷시포함완벽확장특올수리,정상,특전망",
+     "confirmed": "20261216",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668345589"
+    },
+    {
+     "articleNo": "2666646638",
+     "building": "706",
+     "floorNum": null,
+     "floor": "중/16",
+     "area2": 84.91,
+     "area1": 106.15,
+     "price": 175000,
+     "direction": "동향",
+     "desc": "32 최근수리 정상입주 이매중학군",
+     "confirmed": "20261208",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666646638"
+    },
+    {
+     "articleNo": "2667512727",
+     "building": "704",
+     "floorNum": 12,
+     "floor": "12/16",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 155000,
+     "direction": "동향",
+     "desc": "27 특올수리샷시포함 주인거주",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667512727"
+    },
+    {
+     "articleNo": "2666886281",
+     "building": "706",
+     "floorNum": 7,
+     "floor": "7/16",
+     "area2": 84.91,
+     "area1": 106.15,
+     "price": 173000,
+     "direction": "동향",
+     "desc": "내부올수리,방확장,이매중학군,정상입주,야탑역세권,돌마초,도서관 인접",
+     "confirmed": "20261209",
+     "realtors": 6,
+     "url": "https://fin.land.naver.com/articles/2666886281"
+    },
+    {
+     "articleNo": "2666532123",
+     "building": "702",
+     "floorNum": 3,
+     "floor": "3/16",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 146000,
+     "direction": "남향",
+     "desc": "급매 입주 가능하며 샷쉬,화장실,베란다 포함 전체 올수리 되었습니다",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666532123"
+    },
+    {
+     "articleNo": "2665335741",
+     "building": "706",
+     "floorNum": 5,
+     "floor": "5/16",
+     "area2": 84.91,
+     "area1": 106.15,
+     "price": 180000,
+     "direction": "동향",
+     "desc": "32. 급매. 정상입주. 최근완벽확장특올수리. 시스템에어컨. 주인거주",
+     "confirmed": "20261202",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2665335741"
+    },
+    {
+     "articleNo": "2664869910",
+     "building": "703",
+     "floorNum": 1,
+     "floor": "1/15",
+     "area2": 69.87,
+     "area1": 90.69,
+     "price": 155000,
+     "direction": "남향",
+     "desc": "27 남향 올수리샷시포함 일조권좋음 이매중학군",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664869910"
+    },
+    {
+     "articleNo": "2665086891",
+     "building": "714",
+     "floorNum": 8,
+     "floor": "8/19",
+     "area2": 134.79,
+     "area1": 162.79,
+     "price": 200000,
+     "direction": "남향",
+     "desc": "세안고,샤시포올수리이매중학군,27년10월4일만기,광고동의X",
+     "confirmed": "20261201",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665086891"
+    }
+   ],
+   "market": {
+    "pyeongs": [
+     {
+      "pyeongName": "79",
+      "exclusiveArea": 59.91,
+      "supplyArea": 79.04,
+      "roomCnt": 3,
+      "bathroomCnt": 1,
+      "householdCount": 60,
+      "marketPrice": {
+       "dealLow": 120000,
+       "dealHigh": 140000,
+       "dealAvg": 130000,
+       "leaseLow": 45000,
+       "leaseHigh": 51000,
+       "leaseAvg": 48000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 130000,
+       "dealHigh": 140000,
+       "dealAvg": 135000,
+       "leaseLow": 50000,
+       "leaseHigh": 57500,
+       "leaseAvg": 53500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-29",
+        "price": 140000,
+        "floor": 12
+       },
+       {
+        "date": "2026-06-20",
+        "price": 135000,
+        "floor": 4
+       },
+       {
+        "date": "2026-05-15",
+        "price": 132000,
+        "floor": 7
+       },
+       {
+        "date": "2026-01-09",
+        "price": 132000,
+        "floor": 13
+       },
+       {
+        "date": "2025-12-01",
+        "price": 114500,
+        "floor": 2
+       }
+      ]
+     },
+     {
+      "pyeongName": "90",
+      "exclusiveArea": 69.87,
+      "supplyArea": 90.69,
+      "roomCnt": 3,
+      "bathroomCnt": 1,
+      "householdCount": 186,
+      "marketPrice": {
+       "dealLow": 130000,
+       "dealHigh": 150000,
+       "dealAvg": 140000,
+       "leaseLow": 58000,
+       "leaseHigh": 67000,
+       "leaseAvg": 62500
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 136000,
+       "dealHigh": 148500,
+       "dealAvg": 141000,
+       "leaseLow": 56000,
+       "leaseHigh": 65000,
+       "leaseAvg": 61000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-12-09",
+        "price": 154000,
+        "floor": 13
+       },
+       {
+        "date": "2026-10-21",
+        "price": 154000,
+        "floor": 9
+       },
+       {
+        "date": "2026-07-08",
+        "price": 146000,
+        "floor": 15
+       },
+       {
+        "date": "2026-02-04",
+        "price": 140000,
+        "floor": 10
+       }
+      ]
+     },
+     {
+      "pyeongName": "106",
+      "exclusiveArea": 84.91,
+      "supplyArea": 106.15,
+      "roomCnt": 3,
+      "bathroomCnt": 2,
+      "householdCount": 64,
+      "marketPrice": {
+       "dealLow": 145000,
+       "dealHigh": 160000,
+       "dealAvg": 152500,
+       "leaseLow": 60000,
+       "leaseHigh": 70000,
+       "leaseAvg": 65000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 145000,
+       "dealHigh": 155000,
+       "dealAvg": 150000,
+       "leaseLow": 62500,
+       "leaseHigh": 72500,
+       "leaseAvg": 67500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-24",
+        "price": 145000,
+        "floor": 1
+       },
+       {
+        "date": "2026-01-31",
+        "price": 150000,
+        "floor": 6
+       },
+       {
+        "date": "2025-09-15",
+        "price": 124700,
+        "floor": 14
+       },
+       {
+        "date": "2025-09-15",
+        "price": 124700,
+        "floor": 14
+       }
+      ]
+     },
+     {
+      "pyeongName": "125",
+      "exclusiveArea": 101.97,
+      "supplyArea": 125.82,
+      "roomCnt": 3,
+      "bathroomCnt": 2,
+      "householdCount": 142,
+      "marketPrice": {
+       "dealLow": 142000,
+       "dealHigh": 165000,
+       "dealAvg": 153500,
+       "leaseLow": 66000,
+       "leaseHigh": 76000,
+       "leaseAvg": 71000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 155000,
+       "dealHigh": 167500,
+       "dealAvg": 160000,
+       "leaseLow": 67500,
+       "leaseHigh": 75000,
+       "leaseAvg": 71000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2025-12-01",
+        "price": 144500,
+        "floor": 16
+       },
+       {
+        "date": "2025-10-01",
+        "price": 148000,
+        "floor": 8
+       },
+       {
+        "date": "2025-06-20",
+        "price": 130000,
+        "floor": 13
+       },
+       {
+        "date": "2025-04-29",
+        "price": 130000,
+        "floor": 5
+       },
+       {
+        "date": "2024-07-27",
+        "price": 125000,
+        "floor": 2
+       }
+      ]
+     },
+     {
+      "pyeongName": "140",
+      "exclusiveArea": 114.93,
+      "supplyArea": 140.28,
+      "roomCnt": 4,
+      "bathroomCnt": 2,
+      "householdCount": 102,
+      "marketPrice": {
+       "dealLow": 150000,
+       "dealHigh": 175000,
+       "dealAvg": 162500,
+       "leaseLow": 72000,
+       "leaseHigh": 82000,
+       "leaseAvg": 77000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 162500,
+       "dealHigh": 175000,
+       "dealAvg": 167500,
+       "leaseLow": 72500,
+       "leaseHigh": 82500,
+       "leaseAvg": 77500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-11-10",
+        "price": 174500,
+        "floor": 2
+       },
+       {
+        "date": "2025-09-08",
+        "price": 142000,
+        "floor": 13
+       },
+       {
+        "date": "2025-08-30",
+        "price": 128000,
+        "floor": 1
+       },
+       {
+        "date": "2025-08-26",
+        "price": 136000,
+        "floor": 10
+       },
+       {
+        "date": "2025-06-27",
+        "price": 141000,
+        "floor": 11
+       }
+      ]
+     },
+     {
+      "pyeongName": "162",
+      "exclusiveArea": 134.79,
+      "supplyArea": 162.79,
+      "roomCnt": 4,
+      "bathroomCnt": 2,
+      "householdCount": 330,
+      "marketPrice": {
+       "dealLow": 160000,
+       "dealHigh": 180000,
+       "dealAvg": 170000,
+       "leaseLow": 75000,
+       "leaseHigh": 85000,
+       "leaseAvg": 80000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 167500,
+       "dealHigh": 180000,
+       "dealAvg": 172500,
+       "leaseLow": 80000,
+       "leaseHigh": 89000,
+       "leaseAvg": 85000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-09-08",
+        "price": 182000,
+        "floor": 17
+       },
+       {
+        "date": "2026-05-16",
+        "price": 164500,
+        "floor": 8
+       },
+       {
+        "date": "2026-04-28",
+        "price": 162000,
+        "floor": 7
+       },
+       {
+        "date": "2026-04-18",
+        "price": 169000,
+        "floor": 19
+       },
+       {
+        "date": "2026-02-04",
+        "price": 180000,
+        "floor": 21
+       }
+      ]
+     }
+    ],
+    "totalHouseholds": 884
+   }
+  },
+  "2876": {
+   "name": "탑선경",
+   "area": "야탑",
+   "ok": true,
+   "listings": [
+    {
+     "articleNo": "2667121379",
+     "building": "114",
+     "floorNum": 10,
+     "floor": "10/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 142000,
+     "direction": "동향",
+     "desc": "확장.올수리 특인테리어.멋진공원전망.각방붙박이장.판교직주가능.입주협의",
+     "confirmed": "20261210",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2667121379"
+    },
+    {
+     "articleNo": "2668988050",
+     "building": "111",
+     "floorNum": 1,
+     "floor": "1/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 158000,
+     "direction": "남향",
+     "desc": "정원딸린 남향1층 공원길전망 올수리 이매중학군 늦은정상",
+     "confirmed": "20261218",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668988050"
+    },
+    {
+     "articleNo": "2668876038",
+     "building": "108",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 158000,
+     "direction": "남향",
+     "desc": "남향급매.정원같은전망.확장특올수리.정상입주협의.이매중학군",
+     "confirmed": "20261218",
+     "realtors": 7,
+     "url": "https://fin.land.naver.com/articles/2668876038"
+    },
+    {
+     "articleNo": "2668886773",
+     "building": "116",
+     "floorNum": 5,
+     "floor": "5/15",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 182000,
+     "direction": "남향",
+     "desc": "내부전체올수리잘된 집으로 앞뒤 전망이 환상적인  방3화2  이매중학군",
+     "confirmed": "20261218",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668886773"
+    },
+    {
+     "articleNo": "2668972353",
+     "building": "114",
+     "floorNum": 10,
+     "floor": "10/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 142000,
+     "direction": "동향",
+     "desc": "이매중 계단식 20p 신혼확장올수리 주인거주 청소만하고입주",
+     "confirmed": "20261218",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668972353"
+    },
+    {
+     "articleNo": "2668985151",
+     "building": "105",
+     "floorNum": 7,
+     "floor": "7/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 180000,
+     "direction": "남향",
+     "desc": "햇살좋고탄천전망좋은남향집,올수리,판교근접",
+     "confirmed": "20261218",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668985151"
+    },
+    {
+     "articleNo": "2668634384",
+     "building": "111",
+     "floorNum": 1,
+     "floor": "1/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 158000,
+     "direction": "남향",
+     "desc": "입주 또는 세안고가능 올수리 로얄동 정원뷰 이매중학군",
+     "confirmed": "20261217",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2668634384"
+    },
+    {
+     "articleNo": "2668755496",
+     "building": "115",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 143000,
+     "direction": "남향",
+     "desc": "남향계단식,햇살좋은정원뷰,입주협의,트인전망,판교도보출퇴근",
+     "confirmed": "20261217",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668755496"
+    },
+    {
+     "articleNo": "2668747666",
+     "building": "108",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 158000,
+     "direction": "남향",
+     "desc": "확장특올수리 조용한동",
+     "confirmed": "20261217",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668747666"
+    },
+    {
+     "articleNo": "2668747470",
+     "building": "115",
+     "floorNum": 6,
+     "floor": "6/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 148000,
+     "direction": "남향",
+     "desc": "특 올수리 정상입주  남향",
+     "confirmed": "20261217",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668747470"
+    },
+    {
+     "articleNo": "2668913057",
+     "building": "111",
+     "floorNum": 11,
+     "floor": "11/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 170000,
+     "direction": "남향",
+     "desc": "32타입,가장선호하는평수,탄천운동장바로앞,판교와고속화도로바로인접,남향전망",
+     "confirmed": "20261218",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668913057"
+    },
+    {
+     "articleNo": "2668436302",
+     "building": "112",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 160000,
+     "direction": "동향",
+     "desc": "세안고 앞전망편안한 집 이매중학군 판교출퇴근도보층퇴근",
+     "confirmed": "20261216",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2668436302"
+    },
+    {
+     "articleNo": "2668509035",
+     "building": "115",
+     "floorNum": 14,
+     "floor": "14/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 143000,
+     "direction": "남향",
+     "desc": "급매,최근2년신혼전체특올수리,앞뒤전망환상적,판교출퇴근편리",
+     "confirmed": "20261216",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668509035"
+    },
+    {
+     "articleNo": "2668436852",
+     "building": "110",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 163000,
+     "direction": "남향",
+     "desc": "최근 거실 작은방 확장 샷시포함 화장실 주방등 전체올수리 햇살기본",
+     "confirmed": "20261216",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668436852"
+    },
+    {
+     "articleNo": "2668436546",
+     "building": "115",
+     "floorNum": 14,
+     "floor": "14/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 143000,
+     "direction": "남향",
+     "desc": "계단식20 최근 신혼올수리 신혼강추 샷시포함 전체 특올수리",
+     "confirmed": "20261216",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668436546"
+    },
+    {
+     "articleNo": "2668508663",
+     "building": "111",
+     "floorNum": 1,
+     "floor": "1/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 158000,
+     "direction": "남향",
+     "desc": "산책로조용한정원뷰,이매중,판교강남접근성굿",
+     "confirmed": "20261216",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668508663"
+    },
+    {
+     "articleNo": "2668275454",
+     "building": "114",
+     "floorNum": 2,
+     "floor": "2/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 140000,
+     "direction": "동향",
+     "desc": "계단식,햇살좋은정원뷰,판교도보출퇴근,이매중학군",
+     "confirmed": "20261215",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668275454"
+    },
+    {
+     "articleNo": "2668213259",
+     "building": "114",
+     "floorNum": 6,
+     "floor": "6/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "정상입주가능 계단식20p 올수리 이매중학군",
+     "confirmed": "20261215",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668213259"
+    },
+    {
+     "articleNo": "2668280771",
+     "building": "103",
+     "floorNum": 15,
+     "floor": "15/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 200000,
+     "direction": "남향",
+     "desc": "탄천전망 정상입주",
+     "confirmed": "20261215",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668280771"
+    },
+    {
+     "articleNo": "2668280549",
+     "building": "104",
+     "floorNum": 16,
+     "floor": "16/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 170000,
+     "direction": "남향",
+     "desc": "꼭팜  탄천전망  남향  정상",
+     "confirmed": "20261215",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668280549"
+    },
+    {
+     "articleNo": "2668214211",
+     "building": "110",
+     "floorNum": 3,
+     "floor": "3/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 166000,
+     "direction": "남향",
+     "desc": "남향 조용한동 이매중학군 판교.강남접근성좋음",
+     "confirmed": "20261215",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668214211"
+    },
+    {
+     "articleNo": "2668398133",
+     "building": "102",
+     "floorNum": 3,
+     "floor": "3/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 167000,
+     "direction": "남향",
+     "desc": "거실 작은방확장 수리 세안고",
+     "confirmed": "20261216",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668398133"
+    },
+    {
+     "articleNo": "2668029106",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 140000,
+     "direction": "동향",
+     "desc": "확장 특 올수리샷시 정상입주",
+     "confirmed": "20261214",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668029106"
+    },
+    {
+     "articleNo": "2667998114",
+     "building": "115",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 145000,
+     "direction": "남향",
+     "desc": "남향 잔잔하면서 확틔인뷰 정상입주가능 햇살좋은집",
+     "confirmed": "20261214",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2667998114"
+    },
+    {
+     "articleNo": "2667998483",
+     "building": "101",
+     "floorNum": 9,
+     "floor": "9/16",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 185000,
+     "direction": "남향",
+     "desc": "남향 샷시포함 예전 주인수리된집 이매중학군 편안한 전망",
+     "confirmed": "20261214",
+     "realtors": 4,
+     "url": "https://fin.land.naver.com/articles/2667998483"
+    },
+    {
+     "articleNo": "2667919716",
+     "building": "114",
+     "floorNum": 6,
+     "floor": "6/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "전체올수리 강추, 정상입주 급매, 계단식 구조좋음, 교통편리, 판교인근",
+     "confirmed": "20261214",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2667919716"
+    },
+    {
+     "articleNo": "2668039039",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 140000,
+     "direction": "동향",
+     "desc": "최근신혼확장올수리.앞뒤정원뷰,계단식,판교출퇴근편리",
+     "confirmed": "20261214",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2668039039"
+    },
+    {
+     "articleNo": "2668034801",
+     "building": "102",
+     "floorNum": 4,
+     "floor": "4/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 177000,
+     "direction": "남향",
+     "desc": "최근2년전체주인특올수리,야탑역접근성좋은동,이매중",
+     "confirmed": "20261214",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2668034801"
+    },
+    {
+     "articleNo": "2667486759",
+     "building": "101",
+     "floorNum": 1,
+     "floor": "1/16",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 180000,
+     "direction": "남향",
+     "desc": "최근주인올수리깨끗,햇살좋은정원뷰,이매중",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667486759"
+    },
+    {
+     "articleNo": "2667491729",
+     "building": "114",
+     "floorNum": 10,
+     "floor": "10/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 142000,
+     "direction": "동향",
+     "desc": "계단식구조 최근샷시포함특올수리 트인전망 신혼추천 판교인접",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667491729"
+    },
+    {
+     "articleNo": "2667489098",
+     "building": "114",
+     "floorNum": 8,
+     "floor": "8/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "내부올수리,넓은동간거리,이매중학군,판교도보출퇴근",
+     "confirmed": "20261211",
+     "realtors": 3,
+     "url": "https://fin.land.naver.com/articles/2667489098"
+    },
+    {
+     "articleNo": "2667491039",
+     "building": "110",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 163000,
+     "direction": "남향",
+     "desc": "남향의햇살좋은정원뷰,확장올수리깨끗,이매중학군",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667491039"
+    },
+    {
+     "articleNo": "2667464967",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 140000,
+     "direction": "남향",
+     "desc": "2년전 신혼확장올수리 이매중학군 청소만하고들어오세요",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667464967"
+    },
+    {
+     "articleNo": "2667294093",
+     "building": "101",
+     "floorNum": 11,
+     "floor": "11/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 195000,
+     "direction": "남향",
+     "desc": "기본구올수리최근도배전망굿주인거주정상",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667294093"
+    },
+    {
+     "articleNo": "2667485015",
+     "building": "114",
+     "floorNum": 8,
+     "floor": "8/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "올수리  세안고27년6월4억2천무주택자한",
+     "confirmed": "20261211",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667485015"
+    },
+    {
+     "articleNo": "2667280615",
+     "building": "109",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 167000,
+     "direction": "남향",
+     "desc": "세안고 올수리 남향 거실 작은방 확장 햇살좋고 평화로운 집 이매중",
+     "confirmed": "20261210",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667280615"
+    },
+    {
+     "articleNo": "2667229378",
+     "building": "116",
+     "floorNum": 5,
+     "floor": "5/15",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 182000,
+     "direction": "남향",
+     "desc": "남향,트인전망의정원뷰,이매중학,조정가능",
+     "confirmed": "20261210",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2667229378"
+    },
+    {
+     "articleNo": "2666879290",
+     "building": "114",
+     "floorNum": 6,
+     "floor": "6/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "방확장올수리 정상입주 앞.뒤트인집",
+     "confirmed": "20261209",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666879290"
+    },
+    {
+     "articleNo": "2666880142",
+     "building": "104",
+     "floorNum": 16,
+     "floor": "16/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 170000,
+     "direction": "남향",
+     "desc": "층간소음없고 햇살좋고 바람길 좋은 하늘과 가까운 탑층  전망 남향 이매중",
+     "confirmed": "20261209",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666880142"
+    },
+    {
+     "articleNo": "2666878260",
+     "building": "105",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 196000,
+     "direction": "남향",
+     "desc": "금액조율가 남향 탄천과 공원뷰 최고 전체올수리된  라인좋은 집",
+     "confirmed": "20261209",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2666878260"
+    },
+    {
+     "articleNo": "2666757370",
+     "building": "114",
+     "floorNum": 8,
+     "floor": "8/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 145000,
+     "direction": "동향",
+     "desc": "계단식 최근샷시포함전체특올수리 전세4억2,000만원27년3월만기 세안고",
+     "confirmed": "20261208",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666757370"
+    },
+    {
+     "articleNo": "2666758544",
+     "building": "105",
+     "floorNum": 12,
+     "floor": "12/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 197000,
+     "direction": "남향",
+     "desc": "남향 확트인탄천전망탁월 올수리 로얄동 이매중학군 판교인접",
+     "confirmed": "20261208",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2666758544"
+    },
+    {
+     "articleNo": "2666762605",
+     "building": "104",
+     "floorNum": 16,
+     "floor": "16/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 170000,
+     "direction": "남향",
+     "desc": "남향,탄천뷰최고,이매학군,판교출퇴근편리,입주날짜협의가능",
+     "confirmed": "20261208",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666762605"
+    },
+    {
+     "articleNo": "2666497502",
+     "building": "104",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 173000,
+     "direction": "남향",
+     "desc": "샷시포함주인수리,햇살좋은정원뷰,이매학군,판교서울출퇴근편리",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666497502"
+    },
+    {
+     "articleNo": "2666498181",
+     "building": "102",
+     "floorNum": 3,
+     "floor": "3/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 167000,
+     "direction": "남향",
+     "desc": "확장올수리깨끗,햇살좋은정원뷰,이매중,야탑역접근성좋은동,세안고",
+     "confirmed": "20261207",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666498181"
+    },
+    {
+     "articleNo": "2666267515",
+     "building": "101",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 182000,
+     "direction": "남향",
+     "desc": "정상,주인거주,특올수리,햇볕잘드는 정남향,조용함,야탑역도보9분",
+     "confirmed": "20261207",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2666267515"
+    },
+    {
+     "articleNo": "2666140402",
+     "building": "111",
+     "floorNum": 11,
+     "floor": "11/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 168000,
+     "direction": "남향",
+     "desc": "금액조율가 방3화2 동 확틔인동간격 젤 넓고 전망좋은 집으로 공원길전망",
+     "confirmed": "20261205",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2666140402"
+    },
+    {
+     "articleNo": "2666119348",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 140000,
+     "direction": "동향",
+     "desc": "확장특올수리깨끗 정상입주 판교생활권 강남출퇴근편리",
+     "confirmed": "20261205",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666119348"
+    },
+    {
+     "articleNo": "2666031482",
+     "building": "101",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 182000,
+     "direction": "남향",
+     "desc": "올수리깨끗,트인전망,이매중,편의시설접근성좋은동",
+     "confirmed": "20261204",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666031482"
+    },
+    {
+     "articleNo": "2666037635",
+     "building": "114",
+     "floorNum": 6,
+     "floor": "6/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 137000,
+     "direction": "동향",
+     "desc": "계단식,입주가능 앞뒤전망굿,이매중,판교도보출퇴근",
+     "confirmed": "20261204",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2666037635"
+    },
+    {
+     "articleNo": "2665722131",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 143000,
+     "direction": "동향",
+     "desc": "확장올수리깨끗,트인전망정원뷰,판교도보출퇴근",
+     "confirmed": "20261203",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665722131"
+    },
+    {
+     "articleNo": "2665782014",
+     "building": "105",
+     "floorNum": 12,
+     "floor": "12/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 197000,
+     "direction": "남향",
+     "desc": "수리잘된집 전망좋은집 로얄동",
+     "confirmed": "20261203",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665782014"
+    },
+    {
+     "articleNo": "2665438349",
+     "building": "101",
+     "floorNum": 13,
+     "floor": "13/16",
+     "area2": 101.76,
+     "area1": 123.34,
+     "price": 180000,
+     "direction": "남향",
+     "desc": "올수리깨끗 이매중 남향집 판교인접",
+     "confirmed": "20261202",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2665438349"
+    },
+    {
+     "articleNo": "2665502667",
+     "building": "114",
+     "floorNum": 4,
+     "floor": "4/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 143000,
+     "direction": "동향",
+     "desc": "신혼2년전체올수리,앞뒤정원뷰쾌적,판교도보출퇴근",
+     "confirmed": "20261202",
+     "realtors": 2,
+     "url": "https://fin.land.naver.com/articles/2665502667"
+    },
+    {
+     "articleNo": "2665102185",
+     "building": "105",
+     "floorNum": 7,
+     "floor": "7/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 180000,
+     "direction": "남향",
+     "desc": "47p공원길 전망좋고 햇살좋은 급 저렴한 정남향 이매중학군이랍니다",
+     "confirmed": "20261201",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665102185"
+    },
+    {
+     "articleNo": "2665013902",
+     "building": "109",
+     "floorNum": 8,
+     "floor": "8/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 167000,
+     "direction": "남향",
+     "desc": "샷시포함확장올수리,판교도보출퇴근가,이매중학군",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2665013902"
+    },
+    {
+     "articleNo": "2664962246",
+     "building": "107",
+     "floorNum": 14,
+     "floor": "14/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 173000,
+     "direction": "동향",
+     "desc": "확트인전망탄천,이매중,판교강남출퇴근편리",
+     "confirmed": "20261130",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664962246"
+    },
+    {
+     "articleNo": "2664043359",
+     "building": "107",
+     "floorNum": 14,
+     "floor": "14/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 173000,
+     "direction": "동향",
+     "desc": "탄천전망확트인집 이매중 금액조정가 판교생활권 강남접근성좋음",
+     "confirmed": "20261125",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2664043359"
+    },
+    {
+     "articleNo": "2663653032",
+     "building": "105",
+     "floorNum": 9,
+     "floor": "9/16",
+     "area2": 131.4,
+     "area1": 156.99,
+     "price": 200000,
+     "direction": "남향",
+     "desc": "탄천전망의넓은뷰,최근샷시포함주인전체특올수리,강남판교출퇴근편리",
+     "confirmed": "20261123",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2663653032"
+    },
+    {
+     "articleNo": "2663323793",
+     "building": "114",
+     "floorNum": 8,
+     "floor": "8/14",
+     "area2": 51.84,
+     "area1": 67.78,
+     "price": 145000,
+     "direction": "동향",
+     "desc": "최근샷시포함특올수리,판교도보출퇴근,이매학군",
+     "confirmed": "20261121",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2663323793"
+    },
+    {
+     "articleNo": "2662767217",
+     "building": "112",
+     "floorNum": 2,
+     "floor": "2/16",
+     "area2": 83.73,
+     "area1": 105.48,
+     "price": 170000,
+     "direction": "동향",
+     "desc": "수리깨끗 조용한동 세안고  이매중  판교생활권",
+     "confirmed": "20261119",
+     "realtors": 1,
+     "url": "https://fin.land.naver.com/articles/2662767217"
+    }
+   ],
+   "market": {
+    "pyeongs": [
+     {
+      "pyeongName": "67",
+      "exclusiveArea": 51.84,
+      "supplyArea": 67.78,
+      "roomCnt": 2,
+      "bathroomCnt": 1,
+      "householdCount": 196,
+      "marketPrice": {
+       "dealLow": 118000,
+       "dealHigh": 133000,
+       "dealAvg": 125500,
+       "leaseLow": 51000,
+       "leaseHigh": 60000,
+       "leaseAvg": 55500
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 126000,
+       "dealHigh": 136000,
+       "dealAvg": 132000,
+       "leaseLow": 50000,
+       "leaseHigh": 60000,
+       "leaseAvg": 55000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-20",
+        "price": 124000,
+        "floor": 1
+       },
+       {
+        "date": "2026-07-02",
+        "price": 135000,
+        "floor": 7
+       },
+       {
+        "date": "2026-06-20",
+        "price": 133000,
+        "floor": 7
+       },
+       {
+        "date": "2026-06-06",
+        "price": 119000,
+        "floor": 2
+       },
+       {
+        "date": "2026-05-06",
+        "price": 125500,
+        "floor": 9
+       }
+      ]
+     },
+     {
+      "pyeongName": "105",
+      "exclusiveArea": 83.73,
+      "supplyArea": 105.48,
+      "roomCnt": 3,
+      "bathroomCnt": 2,
+      "householdCount": 448,
+      "marketPrice": {
+       "dealLow": 145000,
+       "dealHigh": 163000,
+       "dealAvg": 154000,
+       "leaseLow": 66000,
+       "leaseHigh": 74000,
+       "leaseAvg": 70000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 145000,
+       "dealHigh": 159000,
+       "dealAvg": 150000,
+       "leaseLow": 65000,
+       "leaseHigh": 74000,
+       "leaseAvg": 70000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-11-20",
+        "price": 163500,
+        "floor": 12
+       },
+       {
+        "date": "2026-11-13",
+        "price": 172000,
+        "floor": 4
+       },
+       {
+        "date": "2026-04-02",
+        "price": 163000,
+        "floor": 3
+       },
+       {
+        "date": "2026-02-19",
+        "price": 150000,
+        "floor": 7
+       },
+       {
+        "date": "2025-12-22",
+        "price": 86500,
+        "floor": 1
+       }
+      ]
+     },
+     {
+      "pyeongName": "123",
+      "exclusiveArea": 101.76,
+      "supplyArea": 123.34,
+      "roomCnt": 3,
+      "bathroomCnt": 2,
+      "householdCount": 116,
+      "marketPrice": {
+       "dealLow": 152000,
+       "dealHigh": 167000,
+       "dealAvg": 159500,
+       "leaseLow": 67000,
+       "leaseHigh": 77000,
+       "leaseAvg": 72000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 150000,
+       "dealHigh": 162500,
+       "dealAvg": 155000,
+       "leaseLow": 70000,
+       "leaseHigh": 80000,
+       "leaseAvg": 75000
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-09",
+        "price": 167000,
+        "floor": 2
+       },
+       {
+        "date": "2025-10-02",
+        "price": 152000,
+        "floor": 12
+       },
+       {
+        "date": "2025-09-20",
+        "price": 140000,
+        "floor": 5
+       },
+       {
+        "date": "2025-09-12",
+        "price": 135000,
+        "floor": 9
+       },
+       {
+        "date": "2025-06-04",
+        "price": 118000,
+        "floor": 1
+       }
+      ]
+     },
+     {
+      "pyeongName": "156",
+      "exclusiveArea": 131.4,
+      "supplyArea": 156.99,
+      "roomCnt": 4,
+      "bathroomCnt": 2,
+      "householdCount": 216,
+      "marketPrice": {
+       "dealLow": 160000,
+       "dealHigh": 178000,
+       "dealAvg": 169000,
+       "leaseLow": 80000,
+       "leaseHigh": 90000,
+       "leaseAvg": 85000
+      },
+      "marketPriceBasis": "20261214",
+      "kbMarketPrice": {
+       "dealLow": 162500,
+       "dealHigh": 172500,
+       "dealAvg": 167500,
+       "leaseLow": 77500,
+       "leaseHigh": 87500,
+       "leaseAvg": 82500
+      },
+      "kbPriceBasis": "20261214",
+      "realDeals": [
+       {
+        "date": "2026-07-15",
+        "price": 170000,
+        "floor": 5
+       },
+       {
+        "date": "2026-07-13",
+        "price": 185000,
+        "floor": 10
+       },
+       {
+        "date": "2026-06-26",
+        "price": 178000,
+        "floor": 8
+       },
+       {
+        "date": "2026-02-19",
+        "price": 174000,
+        "floor": 14
+       },
+       {
+        "date": "2025-10-01",
+        "price": 157000,
+        "floor": 7
+       }
+      ]
+     }
+    ],
+    "totalHouseholds": 976
+   }
+  }
+ }
+}
