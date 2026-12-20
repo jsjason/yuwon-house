@@ -31,3 +31,18 @@ area = "미금"
 name = "까치롯데,선경"   # 비슷한 이름의 '까치대우,롯데,선경'(1576)과 다른 단지
 complex_no = "2591"
 area = "미금"
+
+[[complex]]
+name = "산운12단지판교센트럴포레와이시티"
+complex_no = "27864"
+area = "판교(운중동)"
+
+[[complex]]
+name = "산운11단지판교포레라움"
+complex_no = "27863"
+area = "판교(운중동)"
+
+[[complex]]
+name = "판교원6단지판교대광로제비앙"
+complex_no = "27632"
+area = "판교(판교동)"
