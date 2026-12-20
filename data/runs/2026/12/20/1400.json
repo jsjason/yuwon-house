@@ -1,0 +1,63 @@
+{
+ "ts": "2026-12-20T14:00:00+09:00",
+ "settings": {
+  "trade_type": "A1",
+  "price_min": 130000,
+  "price_max": 150000
+ },
+ "complexes": {
+  "1382": {
+   "name": "까치마을주공2단지",
+   "area": "미금",
+   "ok": false,
+   "error": "TimeoutError: "
+  },
+  "2872": {
+   "name": "탑경남",
+   "area": "야탑",
+   "ok": false,
+   "error": "TimeoutError: "
+  },
+  "2876": {
+   "name": "탑선경",
+   "area": "야탑",
+   "ok": false,
+   "error": "TimeoutError: "
+  },
+  "2907": {
+   "name": "청솔공무원",
+   "area": "미금",
+   "ok": false,
+   "error": "TimeoutError: ",
+   "marketError": "TimeoutError: "
+  },
+  "2591": {
+   "name": "까치롯데,선경",
+   "area": "미금",
+   "ok": false,
+   "error": "TimeoutError: ",
+   "marketError": "TimeoutError: "
+  },
+  "27864": {
+   "name": "산운12단지판교센트럴포레와이시티",
+   "area": "판교(운중동)",
+   "ok": false,
+   "error": "TimeoutError: ",
+   "marketError": "TimeoutError: "
+  },
+  "27863": {
+   "name": "산운11단지판교포레라움",
+   "area": "판교(운중동)",
+   "ok": false,
+   "error": "TimeoutError: ",
+   "marketError": "TimeoutError: "
+  },
+  "27632": {
+   "name": "판교원6단지판교대광로제비앙",
+   "area": "판교(판교동)",
+   "ok": false,
+   "error": "TimeoutError: ",
+   "marketError": "TimeoutError: "
+  }
+ }
+}
