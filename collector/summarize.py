@@ -1,6 +1,6 @@
 """보고서 맨 위 요약을 Claude 로 생성.
 
-API 키는 scripts/run.sh 가 macOS 키체인(서비스 yuwon-house, 계정 anthropic)에서 읽어
+API 키는 scripts/run.sh 가 서버는 ~/.config/yuwon-house/anthropic_key, Mac 은 키체인(yuwon-house/anthropic)에서 읽어
 ANTHROPIC_API_KEY 로 넘긴다.
 """
 
@@ -29,7 +29,7 @@ SYSTEM = """당신은 한국 아파트 매매 시장 데이터를 정리하는 �
 
 def summarize(payload: dict) -> str:
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise RuntimeError("API 키가 없습니다 (키체인 서비스 yuwon-house / 계정 anthropic 확인)")
+        raise RuntimeError("API 키가 없습니다 (서버: ~/.config/yuwon-house/anthropic_key, Mac: 키체인 yuwon-house/anthropic 확인)")
     client = anthropic.Anthropic()
     resp = client.beta.messages.create(
         model=MODEL,

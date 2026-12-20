@@ -1,0 +1,4 @@
+# 서버(KST) cron — 설치: crontab scripts/crontab.txt
+30 8 * * * $HOME/yuwon-house/scripts/run.sh >> $HOME/yuwon-house.log 2>&1
+0 14 * * * $HOME/yuwon-house/scripts/run.sh >> $HOME/yuwon-house.log 2>&1
+0 19 * * * $HOME/yuwon-house/scripts/run.sh >> $HOME/yuwon-house.log 2>&1
