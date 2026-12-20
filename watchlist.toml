@@ -21,3 +21,13 @@ area = "야탑"
 name = "탑선경"
 complex_no = "2876"
 area = "야탑"
+
+[[complex]]
+name = "청솔공무원"
+complex_no = "2907"
+area = "미금"
+
+[[complex]]
+name = "까치롯데,선경"   # 비슷한 이름의 '까치대우,롯데,선경'(1576)과 다른 단지
+complex_no = "2591"
+area = "미금"
