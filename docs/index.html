@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관심 단지 대시보드</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --muted-line: #b0b0b0;
+  --tag-bg: #e9f2fc; --tag-ink: #1a5fae;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --muted-line: #5c5c5c;
+    --tag-bg: #16283d; --tag-ink: #8fc1f5;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --muted-line: #5c5c5c;
+  --tag-bg: #16283d; --tag-ink: #8fc1f5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-variant-numeric: tabular-nums; padding: 24px; }
+header { max-width: 1400px; margin: 0 auto 16px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.theme { margin-left: auto; font: inherit; font-size: 12px; color: var(--text-secondary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.card h2 { font-size: 15px; margin: 0; font-weight: 600; }
+.grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 660px), 1fr)); gap: 16px; }
+.card-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.card-head a { color: var(--text-secondary); font-size: 12px; margin-left: auto; }
+td.wk { text-align: center; }
+.idx { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-secondary); margin: -4px 0 10px; }
+.idx b, .summary b { color: var(--text-primary); font-weight: 600; }
+.summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.summary b.big { font-size: 15px; }
+.muted { color: var(--text-secondary); }
+.week { font-size: 13px; color: var(--text-secondary); margin: -4px 0 12px; }
+.week b { color: var(--text-primary); font-weight: 600; }
+.summary { max-width: 1400px; margin: -6px auto 16px; font-size: 13px; color: var(--text-secondary); }
+.summary b { color: var(--text-primary); font-weight: 600; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 12px; font-size: 13px; color: var(--text-secondary); }
+.facts b { color: var(--text-primary); font-weight: 600; }
+.facts .far b { font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: right; font-weight: 500; color: var(--text-secondary); font-size: 12px; padding: 4px 5px; border-bottom: 1px solid var(--axis); white-space: nowrap; }
+td { text-align: right; padding: 6px 5px; border-bottom: 1px solid var(--grid); vertical-align: top; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+tr.empty td { color: var(--text-secondary); }
+.small { display: block; font-size: 11px; color: var(--text-secondary); }
+.card { min-width: 0; overflow-x: auto; }
+.tag { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 4px; font-size: 11px; background: var(--tag-bg); color: var(--tag-ink); }
+.has-tip { cursor: help; }
+.has-tip:focus { outline: 2px solid var(--series-1); outline-offset: -2px; }
+.hov { border-bottom: 1px dotted var(--text-secondary); }
+td a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--text-secondary); }
+.spark { display: inline-block; vertical-align: middle; }
+.spark svg { display: block; cursor: crosshair; }
+.note { max-width: 1400px; margin: 16px auto 0; color: var(--text-secondary); font-size: 12px; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: none; z-index: 10; white-space: nowrap; }
+#tip strong { font-size: 13px; }
+#tip .k { display: inline-block; width: 12px; height: 2px; background: var(--series-1); vertical-align: middle; margin-right: 5px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } </style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>관심 단지 대시보드</h1>
+    <span class="sub" id="meta"></span>
+    <button class="theme" id="theme" type="button">테마 전환</button>
+  </header>
+  <div class="summary" id="summary"></div>
+  <main class="grid" id="cards"></main>
+  <p class="note" id="note"></p>
+  <div id="tip" role="tooltip"></div>
+</div>
+<script>
+const DATA = {"generated": "2027-01-01T17:39+09:00", "latest": "2027-01-01T14:00:00+09:00", "firstDay": "2026-12-17", "range": [130000, 150000], "cards": [{"no": "1382", "name": "까치마을주공2단지", "area": "미금", "info": {"far": 150, "bcr": 12, "approval": "19950424", "age": 32, "households": 768, "dongs": 9, "topFloor": 25, "lowFloor": 10, "parking": 0.54, "builder": "국제종합건설(주)", "address": "성남시 분당구 구미동 88"}, "rows": [{"area": 49, "exclusive": 49.36, "supplyPy": 21, "rooms": 2, "households": 59, "count": 6, "inRange": 6, "min": 138000, "median": 139000, "ppp": 6597, "minUrl": "https://fin.land.naver.com/articles/2671381391", "minWhere": "208동 8/10층", "kb": 135500, "reb": 130000, "deals": [{"date": "2026-07-08", "price": 135670, "floor": 7}, {"date": "2026-05-05", "price": 78000, "floor": 7}, {"date": "2025-12-03", "price": 110000, "floor": 3}], "series": [["2026-12-17", 138000, 7, 138000], ["2026-12-18", 138000, 7, 138000], ["2026-12-19", 138000, 7, 138000], ["2026-12-20", 138000, 7, 138000], ["2026-12-21", 138000, 7, 138000], ["2026-12-22", 138000, 7, 138000], ["2026-12-23", 138000, 7, 138000], ["2026-12-24", 138000, 7, 138000], ["2026-12-25", 138000, 7, 140000], ["2026-12-26", 138000, 7, 138000], ["2026-12-27", 138000, 7, 138000], ["2026-12-28", 138000, 7, 138000], ["2026-12-30", 138000, 7, 138000], ["2026-12-31", 138000, 6, 139000]]}, {"area": 50, "exclusive": 49.67, "supplyPy": 20, "rooms": 2, "households": 134, "count": 13, "inRange": 13, "min": 140000, "median": 145000, "ppp": 6930, "minUrl": "https://fin.land.naver.com/articles/2670882598", "minWhere": "201동 18/25층", "kb": 135500, "reb": 130000, "deals": [{"date": "2026-12-12", "price": 144000, "floor": 12}, {"date": "2026-11-14", "price": 146000, "floor": 12}, {"date": "2026-06-10", "price": 129500, "floor": 17}], "series": [["2026-12-17", 140000, 15, 145000], ["2026-12-18", 140000, 15, 145000], ["2026-12-19", 140000, 15, 145000], ["2026-12-20", 140000, 15, 145000], ["2026-12-21", 140000, 14, 145000], ["2026-12-22", 140000, 14, 145000], ["2026-12-23", 140000, 15, 145000], ["2026-12-24", 140000, 14, 145000], ["2026-12-25", 140000, 14, 145000], ["2026-12-26", 140000, 14, 145000], ["2026-12-27", 140000, 13, 145000], ["2026-12-28", 140000, 13, 145000], ["2026-12-30", 140000, 14, 145000], ["2026-12-31", 140000, 13, 145000]]}, {"area": 58, "exclusive": 58.14, "supplyPy": 25, "rooms": 3, "households": 295, "count": 10, "inRange": 2, "min": 150000, "median": 155500, "ppp": 6111, "minUrl": "https://fin.land.naver.com/articles/2670761026", "minWhere": "205동 4/10층", "kb": 145000, "reb": 149500, "deals": [{"date": "2026-11-02", "price": 153000, "floor": 3}, {"date": "2026-10-07", "price": 155500, "floor": 6}, {"date": "2026-09-16", "price": 150000, "floor": 10}], "series": [["2026-12-17", 150000, 10, 152500], ["2026-12-18", 150000, 10, 152500], ["2026-12-19", 150000, 9, 152000], ["2026-12-20", 150000, 9, 152000], ["2026-12-21", 150000, 10, 152500], ["2026-12-22", 150000, 10, 152500], ["2026-12-23", 150000, 11, 153000], ["2026-12-24", 150000, 11, 153000], ["2026-12-25", 150000, 12, 153000], ["2026-12-26", 150000, 12, 153000], ["2026-12-27", 150000, 12, 153000], ["2026-12-28", 150000, 12, 153000], ["2026-12-30", 150000, 11, 153000], ["2026-12-31", 150000, 10, 155500]]}, {"area": 60, "exclusive": 59.98, "supplyPy": 24, "rooms": 3, "households": 280, "count": 5, "inRange": 1, "min": 140000, "median": 158000, "ppp": 5739, "minUrl": "https://fin.land.naver.com/articles/2666998016", "minWhere": "201동 1/25층", "kb": 147500, "reb": 149500, "deals": [{"date": "2026-06-17", "price": 154000, "floor": 19}, {"date": "2026-05-23", "price": 148000, "floor": 8}, {"date": "2026-04-22", "price": 147500, "floor": 8}], "series": [["2026-12-17", 143000, 6, 156500], ["2026-12-18", 143000, 6, 156500], ["2026-12-19", 143000, 6, 156500], ["2026-12-20", 143000, 6, 156500], ["2026-12-21", 143000, 6, 156500], ["2026-12-22", 143000, 6, 156500], ["2026-12-23", 143000, 6, 156500], ["2026-12-24", 140000, 6, 156500], ["2026-12-25", 140000, 6, 156500], ["2026-12-26", 140000, 5, 155000], ["2026-12-27", 140000, 5, 155000], ["2026-12-28", 140000, 5, 155000], ["2026-12-30", 140000, 5, 158000], ["2026-12-31", 140000, 5, 158000]]}], "listingsAt": "2026-12-31T19:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-24T14:00:00+09:00", "to": "2026-12-31T19:00:00+09:00", "tracked": 29, "cuts": 2, "raises": 0, "avgPct": -0.11, "moves": [{"area": 58, "where": "204동 중/10층", "before": 163000, "after": 160000, "pct": -1.84, "relist": false, "url": "https://fin.land.naver.com/articles/2667367729"}, {"area": 58, "where": "205동 4/10층", "before": 152000, "after": 150000, "pct": -1.32, "relist": true, "url": "https://fin.land.naver.com/articles/2670761026"}], "byArea": {"49": {"tracked": 4, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 1, "goneAvg": 138000}, "50": {"tracked": 11, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 1, "goneAvg": 145000}, "58": {"tracked": 9, "cuts": 2, "raises": 0, "avgPct": -0.35, "moves": [{"area": 58, "where": "204동 중/10층", "before": 163000, "after": 160000, "pct": -1.84, "relist": false, "url": "https://fin.land.naver.com/articles/2667367729"}, {"area": 58, "where": "205동 4/10층", "before": 152000, "after": 150000, "pct": -1.32, "relist": true, "url": "https://fin.land.naver.com/articles/2670761026"}], "newCount": 0, "newAvg": null, "goneCount": 2, "goneAvg": 151500}, "60": {"tracked": 5, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 1, "goneAvg": 150000}}}, "index": [["2026-12-17", 100.0, 0, 0.0], ["2026-12-18", 100.0, 27, 0.0], ["2026-12-19", 100.0, 29, 0.0], ["2026-12-20", 100.0, 29, 0.0], ["2026-12-21", 100.0, 28, 0.0], ["2026-12-22", 100.0, 29, 0.0], ["2026-12-23", 100.0, 29, 0.0], ["2026-12-24", 99.93, 30, -0.07], ["2026-12-25", 99.98, 32, 0.05], ["2026-12-26", 99.933, 30, -0.048], ["2026-12-27", 99.933, 29, 0.0], ["2026-12-28", 99.933, 29, 0.0], ["2026-12-30", 100.071, 29, 0.139], ["2026-12-31", 100.071, 29, 0.0]], "url": "https://fin.land.naver.com/complexes/1382"}, {"no": "2872", "name": "탑경남", "area": "야탑", "info": {"far": 212, "bcr": 15, "approval": "19940224", "age": 33, "households": 884, "dongs": 16, "topFloor": 23, "lowFloor": 15, "parking": 1.17, "builder": "경남기업(주).벽산건설(주)", "address": "성남시 분당구 야탑동 526"}, "rows": [{"area": 70, "exclusive": 69.87, "supplyPy": 27, "rooms": 3, "households": 186, "count": 5, "inRange": 3, "min": 145000, "median": 147000, "ppp": 5285, "minUrl": "https://fin.land.naver.com/articles/2671210734", "minWhere": "702동 3/16층", "kb": 142500, "reb": 140000, "deals": [{"date": "2026-12-09", "price": 154000, "floor": 13}, {"date": "2026-10-21", "price": 154000, "floor": 9}, {"date": "2026-07-08", "price": 146000, "floor": 15}], "series": [["2026-12-17", 145000, 5, 155000], ["2026-12-18", 145000, 5, 155000], ["2026-12-19", 145000, 5, 155000], ["2026-12-20", 145000, 5, 155000], ["2026-12-21", 142000, 5, 155000], ["2026-12-22", 145000, 5, 155000], ["2026-12-23", 145000, 5, 155000], ["2026-12-24", 145000, 6, 151000], ["2026-12-25", 145000, 6, 151000], ["2026-12-26", 145000, 6, 151000], ["2026-12-27", 145000, 6, 151000], ["2026-12-28", 145000, 6, 151000], ["2026-12-29", 145000, 6, 151000], ["2026-12-30", 145000, 6, 151000], ["2026-12-31", 145000, 5, 147000], ["2027-01-01", 145000, 5, 147000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 4, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "byArea": {"70": {"tracked": 4, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 1, "goneAvg": 155000}}}, "index": [["2026-12-17", 100.0, 0, 0.0], ["2026-12-18", 100.0, 4, 0.0], ["2026-12-19", 100.0, 4, 0.0], ["2026-12-20", 100.0, 4, 0.0], ["2026-12-21", 99.315, 4, -0.685], ["2026-12-22", 99.84, 4, 0.528], ["2026-12-23", 99.84, 4, 0.0], ["2026-12-24", 99.84, 4, 0.0], ["2026-12-25", 99.84, 5, 0.0], ["2026-12-26", 99.84, 5, 0.0], ["2026-12-27", 99.84, 5, 0.0], ["2026-12-28", 99.84, 5, 0.0], ["2026-12-29", 99.84, 5, 0.0], ["2026-12-30", 99.84, 5, 0.0], ["2026-12-31", 99.84, 4, 0.0], ["2027-01-01", 99.84, 4, 0.0]], "url": "https://fin.land.naver.com/complexes/2872"}, {"no": "2876", "name": "탑선경", "area": "야탑", "info": {"far": 199, "bcr": 14, "approval": "19920822", "age": 35, "households": 976, "dongs": 16, "topFloor": 16, "lowFloor": 14, "parking": 0.81, "builder": "선경건설(주)", "address": "성남시 분당구 야탑동 536"}, "rows": [{"area": 52, "exclusive": 51.84, "supplyPy": 21, "rooms": 2, "households": 196, "count": 26, "inRange": 26, "min": 137000, "median": 142000, "ppp": 6682, "minUrl": "https://fin.land.naver.com/articles/2671267465", "minWhere": "114동 8/14층", "kb": 132000, "reb": 125500, "deals": [{"date": "2026-07-20", "price": 124000, "floor": 1}, {"date": "2026-07-02", "price": 135000, "floor": 7}, {"date": "2026-06-20", "price": 133000, "floor": 7}], "series": [["2026-12-17", 137000, 23, 142000], ["2026-12-18", 137000, 23, 142000], ["2026-12-19", 137000, 23, 142000], ["2026-12-20", 137000, 23, 142000], ["2026-12-21", 137000, 23, 140000], ["2026-12-22", 137000, 24, 142000], ["2026-12-23", 137000, 25, 142000], ["2026-12-24", 137000, 26, 142000], ["2026-12-25", 137000, 26, 142000], ["2026-12-26", 137000, 26, 142000], ["2026-12-27", 137000, 26, 142000], ["2026-12-28", 137000, 26, 142000], ["2026-12-29", 137000, 26, 142000], ["2026-12-30", 137000, 26, 142000], ["2026-12-31", 137000, 26, 142000], ["2027-01-01", 137000, 26, 142000]]}, {"area": 84, "exclusive": 83.73, "supplyPy": 32, "rooms": 3, "households": 448, "count": 6, "inRange": 0, "min": 153000, "median": 159000, "ppp": 4795, "minUrl": "https://fin.land.naver.com/articles/2670817853", "minWhere": "111동 1/16층", "kb": 153500, "reb": 154000, "deals": [{"date": "2026-11-20", "price": 163500, "floor": 12}, {"date": "2026-11-13", "price": 172000, "floor": 4}, {"date": "2026-04-02", "price": 163000, "floor": 3}], "series": [["2026-12-17", 158000, 6, 158000], ["2026-12-18", 158000, 6, 158000], ["2026-12-19", 158000, 6, 158000], ["2026-12-20", 158000, 6, 158000], ["2026-12-21", 153000, 6, 158000], ["2026-12-22", 153000, 6, 158000], ["2026-12-23", 153000, 6, 158000], ["2026-12-24", 153000, 6, 158000], ["2026-12-25", 153000, 6, 158000], ["2026-12-26", 153000, 6, 158000], ["2026-12-27", 153000, 6, 158000], ["2026-12-28", 153000, 6, 158000], ["2026-12-29", 153000, 6, 158000], ["2026-12-30", 153000, 5, 158000], ["2026-12-31", 153000, 6, 159000], ["2027-01-01", 153000, 6, 159000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 16, "cuts": 1, "raises": 0, "avgPct": -0.26, "moves": [{"area": 84, "where": "109동 8/16층", "before": 167000, "after": 160000, "pct": -4.19, "relist": false, "url": "https://fin.land.naver.com/articles/2669933555"}], "byArea": {"52": {"tracked": 12, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 1, "newAvg": 142000, "goneCount": 1, "goneAvg": 142000}, "84": {"tracked": 4, "cuts": 1, "raises": 0, "avgPct": -1.05, "moves": [{"area": 84, "where": "109동 8/16층", "before": 167000, "after": 160000, "pct": -4.19, "relist": false, "url": "https://fin.land.naver.com/articles/2669933555"}], "newCount": 0, "newAvg": null, "goneCount": 1, "goneAvg": 158000}}}, "index": [["2026-12-17", 100.0, 0, 0.0], ["2026-12-18", 99.86, 15, -0.14], ["2026-12-19", 99.72, 15, -0.14], ["2026-12-20", 99.72, 14, 0.0], ["2026-12-21", 99.304, 16, -0.418], ["2026-12-22", 99.304, 15, 0.0], ["2026-12-23", 99.304, 17, 0.0], ["2026-12-24", 99.228, 18, -0.077], ["2026-12-25", 99.228, 17, 0.0], ["2026-12-26", 99.228, 17, 0.0], ["2026-12-27", 99.228, 17, 0.0], ["2026-12-28", 99.228, 17, 0.0], ["2026-12-29", 99.228, 17, 0.0], ["2026-12-30", 98.983, 17, -0.247], ["2026-12-31", 98.739, 17, -0.247], ["2027-01-01", 98.739, 16, 0.0]], "url": "https://fin.land.naver.com/complexes/2876"}, {"no": "2907", "name": "청솔공무원", "area": "미금", "info": {"far": 151, "bcr": 12, "approval": "19941109", "age": 33, "households": 474, "dongs": 8, "topFloor": 20, "lowFloor": 10, "parking": 0.59, "builder": "(주)건영종합건설", "address": "성남시 분당구 금곡동 125"}, "rows": [{"area": 58, "exclusive": 58.19, "supplyPy": 24, "rooms": 2, "households": 236, "count": 11, "inRange": 3, "min": 143000, "median": 158000, "ppp": 5900, "minUrl": "https://fin.land.naver.com/articles/2671375135", "minWhere": "505동 9/15층", "kb": 147000, "reb": 133500, "deals": [{"date": "2026-11-07", "price": 140000, "floor": 2}, {"date": "2026-07-08", "price": 149000, "floor": 14}, {"date": "2026-06-16", "price": 130000, "floor": 5}], "series": [["2026-12-20", 145000, 10, 158000], ["2026-12-21", 145000, 10, 158000], ["2026-12-22", 144000, 11, 158000], ["2026-12-23", 144000, 11, 158000], ["2026-12-24", 144000, 11, 158000], ["2026-12-25", 144000, 11, 158000], ["2026-12-26", 144000, 11, 158000], ["2026-12-27", 144000, 11, 158000], ["2026-12-28", 144000, 11, 158000], ["2026-12-29", 144000, 11, 158000], ["2026-12-30", 144000, 11, 158000], ["2026-12-31", 143000, 11, 158000], ["2027-01-01", 143000, 11, 158000]]}, {"area": 59, "exclusive": 58.71, "supplyPy": 26, "rooms": 2, "households": 160, "count": 9, "inRange": 4, "min": 145000, "median": 153000, "ppp": 5669, "minUrl": "https://fin.land.naver.com/articles/2671383663", "minWhere": "508동 13/20층", "kb": 148000, "reb": 132500, "deals": [{"date": "2026-12-11", "price": 135000, "floor": 12}, {"date": "2026-05-06", "price": 125000, "floor": 20}, {"date": "2026-01-28", "price": 130000, "floor": 11}], "series": [["2026-12-20", 148000, 9, 155000], ["2026-12-21", 145000, 9, 153000], ["2026-12-22", 145000, 9, 153000], ["2026-12-23", 145000, 9, 153000], ["2026-12-24", 145000, 9, 153000], ["2026-12-25", 145000, 9, 153000], ["2026-12-26", 145000, 9, 153000], ["2026-12-27", 145000, 9, 153000], ["2026-12-28", 145000, 9, 153000], ["2026-12-29", 145000, 9, 153000], ["2026-12-30", 145000, 9, 153000], ["2026-12-31", 145000, 9, 153000], ["2027-01-01", 145000, 9, 153000]]}, {"area": 67, "exclusive": 67.43, "supplyPy": 29, "rooms": 3, "households": 40, "count": 3, "inRange": 1, "min": 150000, "median": 156000, "ppp": 5178, "minUrl": "https://fin.land.naver.com/articles/2670717112", "minWhere": "504동 4/10층", "kb": 153500, "reb": 147000, "deals": [{"date": "2026-06-25", "price": 157000, "floor": 6}, {"date": "2026-01-24", "price": 147200, "floor": 7}, {"date": "2024-09-22", "price": 102500, "floor": 8}], "series": [["2026-12-20", 140000, 3, 157000], ["2026-12-21", 140000, 3, 157000], ["2026-12-22", 140000, 3, 157000], ["2026-12-23", 140000, 3, 157000], ["2026-12-24", 153000, 3, 157000], ["2026-12-25", 153000, 3, 157000], ["2026-12-26", 153000, 4, 157000], ["2026-12-27", 153000, 4, 157000], ["2026-12-28", 150000, 4, 156500], ["2026-12-29", 150000, 4, 156500], ["2026-12-30", 150000, 4, 156500], ["2026-12-31", 150000, 3, 156000], ["2027-01-01", 150000, 3, 156000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 21, "cuts": 2, "raises": 0, "avgPct": -0.25, "moves": [{"area": 67, "where": "504동 4/10층", "before": 157000, "after": 150000, "pct": -4.46, "relist": true, "url": "https://fin.land.naver.com/articles/2670717112"}, {"area": 58, "where": "505동 9/15층", "before": 144000, "after": 143000, "pct": -0.69, "relist": true, "url": "https://fin.land.naver.com/articles/2671375135"}], "byArea": {"67": {"tracked": 1, "cuts": 1, "raises": 0, "avgPct": -4.46, "moves": [{"area": 67, "where": "504동 4/10층", "before": 157000, "after": 150000, "pct": -4.46, "relist": true, "url": "https://fin.land.naver.com/articles/2670717112"}], "newCount": 2, "newAvg": 156500, "goneCount": 2, "goneAvg": 155000}, "58": {"tracked": 11, "cuts": 1, "raises": 0, "avgPct": -0.06, "moves": [{"area": 58, "where": "505동 9/15층", "before": 144000, "after": 143000, "pct": -0.69, "relist": true, "url": "https://fin.land.naver.com/articles/2671375135"}], "newCount": 0, "newAvg": null, "goneCount": 0, "goneAvg": null}, "59": {"tracked": 9, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 0, "goneAvg": null}}}, "index": [["2026-12-20", 100.0, 0, 0.0], ["2026-12-21", 99.554, 21, -0.446], ["2026-12-22", 99.554, 21, 0.0], ["2026-12-23", 99.554, 22, 0.0], ["2026-12-24", 99.974, 22, 0.422], ["2026-12-25", 99.974, 22, 0.0], ["2026-12-26", 99.974, 22, 0.0], ["2026-12-27", 99.974, 22, 0.0], ["2026-12-28", 99.771, 22, -0.203], ["2026-12-29", 99.771, 23, 0.0], ["2026-12-30", 99.771, 23, 0.0], ["2026-12-31", 99.741, 23, -0.03], ["2027-01-01", 99.741, 23, 0.0]], "url": "https://fin.land.naver.com/complexes/2907"}, {"no": "2591", "name": "까치롯데,선경", "area": "미금", "info": {"far": 182, "bcr": 14, "approval": "19950728", "age": 32, "households": 1124, "dongs": 16, "topFloor": 22, "lowFloor": 11, "parking": 1, "builder": "롯데건설(주),선경건설(주)", "address": "성남시 분당구 구미동 63"}, "rows": [{"area": 51, "exclusive": 51.32, "supplyPy": 21, "rooms": 2, "households": 244, "count": 15, "inRange": 15, "min": 135000, "median": 150000, "ppp": 6346, "minUrl": "https://fin.land.naver.com/articles/2671290976", "minWhere": "401동 1/15층", "kb": 146500, "reb": 141000, "deals": [{"date": "2026-11-18", "price": 146000, "floor": 2}, {"date": "2026-10-03", "price": 147900, "floor": 2}, {"date": "2026-08-11", "price": 149900, "floor": 8}], "series": [["2026-12-20", 139000, 14, 150000], ["2026-12-21", 139000, 14, 150000], ["2026-12-22", 138000, 14, 150000], ["2026-12-23", 138000, 14, 150000], ["2026-12-24", 138000, 14, 150000], ["2026-12-25", 138000, 14, 150000], ["2026-12-26", 138000, 14, 150000], ["2026-12-27", 138000, 12, 150000], ["2026-12-28", 138000, 12, 150000], ["2026-12-29", 138000, 14, 150000], ["2026-12-30", 135000, 14, 150000], ["2026-12-31", 135000, 15, 150000], ["2027-01-01", 135000, 15, 150000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 11, "cuts": 3, "raises": 0, "avgPct": -0.29, "moves": [{"area": 51, "where": "401동 1/15층", "before": 138000, "after": 135000, "pct": -2.17, "relist": true, "url": "https://fin.land.naver.com/articles/2671129764"}, {"area": 51, "where": "407동 3/11층", "before": 150000, "after": 149000, "pct": -0.67, "relist": true, "url": "https://fin.land.naver.com/articles/2670760915"}, {"area": 51, "where": "401동 12/15층", "before": 150000, "after": 149500, "pct": -0.33, "relist": true, "url": "https://fin.land.naver.com/articles/2670760773"}], "byArea": {"51": {"tracked": 11, "cuts": 3, "raises": 0, "avgPct": -0.29, "moves": [{"area": 51, "where": "401동 1/15층", "before": 138000, "after": 135000, "pct": -2.17, "relist": true, "url": "https://fin.land.naver.com/articles/2671129764"}, {"area": 51, "where": "407동 3/11층", "before": 150000, "after": 149000, "pct": -0.67, "relist": true, "url": "https://fin.land.naver.com/articles/2670760915"}, {"area": 51, "where": "401동 12/15층", "before": 150000, "after": 149500, "pct": -0.33, "relist": true, "url": "https://fin.land.naver.com/articles/2670760773"}], "newCount": 2, "newAvg": 142500, "goneCount": 1, "goneAvg": 150000}}}, "index": [["2026-12-20", 100.0, 0, 0.0], ["2026-12-21", 100.0, 10, 0.0], ["2026-12-22", 99.87, 11, -0.13], ["2026-12-23", 99.804, 11, -0.065], ["2026-12-24", 99.733, 10, -0.072], ["2026-12-25", 99.733, 9, 0.0], ["2026-12-26", 99.733, 9, 0.0], ["2026-12-27", 99.733, 7, 0.0], ["2026-12-28", 99.733, 7, 0.0], ["2026-12-29", 99.691, 8, -0.042], ["2026-12-30", 99.494, 11, -0.198], ["2026-12-31", 99.494, 11, 0.0], ["2027-01-01", 99.494, 11, 0.0]], "url": "https://fin.land.naver.com/complexes/2591"}, {"no": "27864", "name": "산운12단지판교센트럴포레와이시티", "area": "판교(운중동)", "info": {"far": 163, "bcr": 15, "approval": "20090723", "age": 18, "households": 510, "dongs": 10, "topFloor": 18, "lowFloor": 8, "parking": 1.01, "builder": "요진건설산업(주),대산종합건설(주)", "address": "성남시 분당구 운중동 921"}, "rows": [{"area": 55, "exclusive": 55.44, "supplyPy": 24, "rooms": 3, "households": 53, "count": 13, "inRange": 7, "min": 145000, "median": 150000, "ppp": 6143, "minUrl": "https://fin.land.naver.com/articles/2667867877", "minWhere": "1203동 저/10층", "kb": null, "reb": 144000, "deals": [{"date": "2026-10-08", "price": 147000, "floor": 7}, {"date": "2026-07-05", "price": 149500, "floor": 14}, {"date": "2026-05-21", "price": 144000, "floor": 2}], "series": [["2026-12-20", 145000, 11, 153000], ["2026-12-21", 145000, 12, 151500], ["2026-12-22", 145000, 12, 151500], ["2026-12-23", 145000, 12, 151500], ["2026-12-24", 145000, 12, 151500], ["2026-12-25", 145000, 12, 151500], ["2026-12-26", 145000, 12, 151500], ["2026-12-27", 145000, 12, 151500], ["2026-12-28", 145000, 12, 151500], ["2026-12-29", 145000, 12, 151500], ["2026-12-30", 145000, 12, 151500], ["2026-12-31", 145000, 13, 150000], ["2027-01-01", 145000, 13, 150000]]}, {"area": 60, "exclusive": 59.84, "supplyPy": 26, "rooms": 3, "households": 134, "count": 4, "inRange": 0, "min": 157000, "median": 158000, "ppp": 6153, "minUrl": "https://fin.land.naver.com/articles/2671402146", "minWhere": "1207동 2/18층", "kb": 158500, "reb": 154500, "deals": [{"date": "2026-10-16", "price": 162500, "floor": 7}, {"date": "2026-08-08", "price": 164000, "floor": 16}, {"date": "2026-06-25", "price": 163300, "floor": 16}], "series": [["2026-12-20", 157000, 2, 157000], ["2026-12-21", 157000, 4, 158000], ["2026-12-22", 157000, 4, 158000], ["2026-12-23", 157000, 4, 158000], ["2026-12-24", 157000, 4, 158000], ["2026-12-25", 157000, 4, 158000], ["2026-12-26", 157000, 4, 158000], ["2026-12-27", 157000, 4, 158000], ["2026-12-28", 157000, 4, 158000], ["2026-12-29", 157000, 4, 158000], ["2026-12-30", 157000, 4, 158000], ["2026-12-31", 157000, 4, 158000], ["2027-01-01", 157000, 4, 158000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 13, "cuts": 1, "raises": 0, "avgPct": -0.24, "moves": [{"area": 55, "where": "1208동 11/15층", "before": 162000, "after": 157000, "pct": -3.09, "relist": true, "url": "https://fin.land.naver.com/articles/2670888075"}], "byArea": {"60": {"tracked": 3, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 0, "goneAvg": null}, "55": {"tracked": 10, "cuts": 1, "raises": 0, "avgPct": -0.31, "moves": [{"area": 55, "where": "1208동 11/15층", "before": 162000, "after": 157000, "pct": -3.09, "relist": true, "url": "https://fin.land.naver.com/articles/2670888075"}], "newCount": 2, "newAvg": 148000, "goneCount": 2, "goneAvg": 152000}}}, "index": [["2026-12-20", 100.0, 0, 0.0], ["2026-12-21", 100.0, 11, 0.0], ["2026-12-22", 100.0, 12, 0.0], ["2026-12-23", 100.0, 13, 0.0], ["2026-12-24", 100.0, 13, 0.0], ["2026-12-25", 100.0, 13, 0.0], ["2026-12-26", 100.0, 12, 0.0], ["2026-12-27", 100.0, 13, 0.0], ["2026-12-28", 100.0, 13, 0.0], ["2026-12-29", 99.78, 14, -0.22], ["2026-12-30", 99.78, 14, 0.0], ["2026-12-31", 99.78, 14, 0.0], ["2027-01-01", 99.78, 15, 0.0]], "url": "https://fin.land.naver.com/complexes/27864"}, {"no": "27863", "name": "산운11단지판교포레라움", "area": "판교(운중동)", "info": {"far": 164, "bcr": 17, "approval": "20090723", "age": 18, "households": 504, "dongs": 10, "topFloor": 18, "lowFloor": 8, "parking": 1.01, "builder": "LIG한보건설(주)", "address": "성남시 분당구 운중동 922"}, "rows": [{"area": 51, "exclusive": 51.16, "supplyPy": 22, "rooms": 2, "households": 44, "count": 10, "inRange": 6, "min": 140000, "median": 149000, "ppp": 6411, "minUrl": "https://fin.land.naver.com/articles/2670929140", "minWhere": "1103동 저/10층", "kb": 140000, "reb": 142000, "deals": [{"date": "2026-09-05", "price": 141000, "floor": 8}, {"date": "2026-08-12", "price": 138000, "floor": 1}, {"date": "2026-07-31", "price": 144500, "floor": 3}], "series": [["2026-12-20", 140000, 10, 151000], ["2026-12-21", 140000, 10, 151000], ["2026-12-22", 140000, 10, 151000], ["2026-12-23", 140000, 10, 151000], ["2026-12-24", 140000, 10, 150500], ["2026-12-25", 140000, 10, 150500], ["2026-12-26", 140000, 10, 149000], ["2026-12-27", 140000, 10, 149000], ["2026-12-28", 140000, 10, 149000], ["2026-12-29", 140000, 10, 149000], ["2026-12-30", 140000, 10, 149000], ["2026-12-31", 140000, 10, 149000], ["2027-01-01", 140000, 10, 149000]]}, {"area": 60, "exclusive": 59.84, "supplyPy": 26, "rooms": 3, "households": 16, "count": 2, "inRange": 0, "min": 160000, "median": 160000, "ppp": 6255, "minUrl": "https://fin.land.naver.com/articles/2671308376", "minWhere": "1102동 1/10층", "kb": 159000, "reb": 155500, "deals": [{"date": "2026-09-09", "price": 164000, "floor": 7}, {"date": "2026-06-11", "price": 162000, "floor": 9}, {"date": "2026-03-31", "price": 162000, "floor": 18}], "series": [["2026-12-20", 160000, 2, 160000], ["2026-12-21", 160000, 2, 160000], ["2026-12-22", 160000, 2, 160000], ["2026-12-23", 160000, 2, 160000], ["2026-12-24", 160000, 2, 160000], ["2026-12-25", 160000, 2, 160000], ["2026-12-26", 160000, 2, 160000], ["2026-12-27", 160000, 2, 160000], ["2026-12-28", 160000, 2, 160000], ["2026-12-29", 160000, 2, 160000], ["2026-12-30", 160000, 2, 160000], ["2026-12-31", 160000, 2, 160000], ["2027-01-01", 160000, 2, 160000]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 10, "cuts": 1, "raises": 0, "avgPct": -0.32, "moves": [{"area": 51, "where": "1107동 14/14층", "before": 155000, "after": 150000, "pct": -3.23, "relist": true, "url": "https://fin.land.naver.com/articles/2671060607"}], "byArea": {"51": {"tracked": 8, "cuts": 1, "raises": 0, "avgPct": -0.4, "moves": [{"area": 51, "where": "1107동 14/14층", "before": 155000, "after": 150000, "pct": -3.23, "relist": true, "url": "https://fin.land.naver.com/articles/2671060607"}], "newCount": 0, "newAvg": null, "goneCount": 0, "goneAvg": null}, "60": {"tracked": 2, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 0, "newAvg": null, "goneCount": 0, "goneAvg": null}}}, "index": [["2026-12-20", 100.0, 0, 0.0], ["2026-12-21", 100.0, 10, 0.0], ["2026-12-22", 99.859, 10, -0.141], ["2026-12-23", 99.859, 9, 0.0], ["2026-12-24", 99.859, 8, 0.0], ["2026-12-25", 99.859, 9, 0.0], ["2026-12-26", 99.537, 10, -0.323], ["2026-12-27", 99.537, 10, 0.0], ["2026-12-28", 99.537, 10, 0.0], ["2026-12-29", 99.537, 10, 0.0], ["2026-12-30", 99.537, 10, 0.0], ["2026-12-31", 99.537, 10, 0.0], ["2027-01-01", 99.537, 10, 0.0]], "url": "https://fin.land.naver.com/complexes/27863"}, {"no": "27632", "name": "판교원6단지판교대광로제비앙", "area": "판교(판교동)", "info": {"far": 169, "bcr": 11, "approval": "20090525", "age": 18, "households": 470, "dongs": 6, "topFloor": 21, "lowFloor": 17, "parking": 1.3, "builder": "(주)대광건영", "address": "성남시 분당구 판교동 635"}, "rows": [{"area": 58, "exclusive": 58.24, "supplyPy": 24, "rooms": 3, "households": 68, "count": 5, "inRange": 0, "min": 154000, "median": 160000, "ppp": 6495, "minUrl": "https://fin.land.naver.com/articles/2668153000", "minWhere": "605동 중/17층", "kb": 146500, "reb": null, "deals": [{"date": "2026-10-28", "price": 156500, "floor": 11}, {"date": "2026-09-22", "price": 153500, "floor": 14}, {"date": "2026-09-12", "price": 155500, "floor": 6}], "series": [["2026-12-20", 154000, 5, 160000], ["2026-12-21", 154000, 5, 160000], ["2026-12-22", 154000, 5, 160000], ["2026-12-23", 154000, 5, 160000], ["2026-12-24", 154000, 5, 160000], ["2026-12-25", 154000, 5, 160000], ["2026-12-26", 154000, 5, 160000], ["2026-12-27", 154000, 5, 160000], ["2026-12-28", 154000, 5, 160000], ["2026-12-29", 154000, 5, 160000], ["2026-12-30", 154000, 5, 160000], ["2026-12-31", 154000, 5, 160000], ["2027-01-01", 154000, 5, 160000]]}, {"area": 60, "exclusive": 59.66, "supplyPy": 24, "rooms": 3, "households": 126, "count": 4, "inRange": 1, "min": 150000, "median": 159500, "ppp": 6213, "minUrl": "https://fin.land.naver.com/articles/2670984145", "minWhere": "603동 11/21층", "kb": 146500, "reb": null, "deals": [{"date": "2026-07-09", "price": 151000, "floor": 10}, {"date": "2026-06-20", "price": 148000, "floor": 15}, {"date": "2026-06-11", "price": 143000, "floor": 9}], "series": [["2026-12-20", 150000, 5, 160000], ["2026-12-21", 150000, 5, 160000], ["2026-12-22", 150000, 5, 160000], ["2026-12-23", 150000, 5, 159000], ["2026-12-24", 150000, 5, 159000], ["2026-12-25", 150000, 5, 159000], ["2026-12-26", 150000, 5, 159000], ["2026-12-27", 150000, 5, 159000], ["2026-12-28", 150000, 5, 159000], ["2026-12-29", 150000, 4, 159500], ["2026-12-30", 150000, 4, 159500], ["2026-12-31", 150000, 4, 159500], ["2027-01-01", 150000, 4, 159500]]}], "listingsAt": "2027-01-01T14:00:00+09:00", "marketAt": "2027-01-01T08:30:00+09:00", "weekly": {"from": "2026-12-25T14:00:00+09:00", "to": "2027-01-01T14:00:00+09:00", "tracked": 7, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "byArea": {"58": {"tracked": 4, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 1, "newAvg": 160000, "goneCount": 1, "goneAvg": 160000}, "60": {"tracked": 3, "cuts": 0, "raises": 0, "avgPct": 0.0, "moves": [], "newCount": 1, "newAvg": 160000, "goneCount": 2, "goneAvg": 157500}}}, "index": [["2026-12-20", 100.0, 0, 0.0], ["2026-12-21", 100.0, 10, 0.0], ["2026-12-22", 100.0, 8, 0.0], ["2026-12-23", 100.0, 8, 0.0], ["2026-12-24", 100.0, 10, 0.0], ["2026-12-25", 100.0, 10, 0.0], ["2026-12-26", 100.0, 10, 0.0], ["2026-12-27", 100.0, 10, 0.0], ["2026-12-28", 100.0, 8, 0.0], ["2026-12-29", 100.0, 9, 0.0], ["2026-12-30", 100.0, 9, 0.0], ["2026-12-31", 100.0, 8, 0.0], ["2027-01-01", 100.0, 9, 0.0]], "url": "https://fin.land.naver.com/complexes/27632"}], "weeklyAll": {"tracked": 111, "cuts": 10, "raises": 0, "avgPct": -0.2}, "indexAll": [["2026-12-17", 100.0, 0, 0.0], ["2026-12-18", 99.954, 46, -0.046], ["2026-12-19", 99.911, 48, -0.044], ["2026-12-20", 99.911, 47, 0.0], ["2026-12-21", 99.74, 110, -0.171], ["2026-12-22", 99.733, 110, -0.007], ["2026-12-23", 99.727, 113, -0.006], ["2026-12-24", 99.771, 115, 0.044], ["2026-12-25", 99.785, 117, 0.014], ["2026-12-26", 99.744, 115, -0.04], ["2026-12-27", 99.744, 113, 0.0], ["2026-12-28", 99.704, 111, -0.04], ["2026-12-29", 99.665, 86, -0.04], ["2026-12-30", 99.645, 118, -0.02], ["2026-12-31", 99.603, 116, -0.042], ["2027-01-01", 99.603, 88, 0.0]]};
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const eok = v => v == null ? "—" : (Math.round(v / 100) / 100).toString() + "억";
+const man = v => v == null ? "—" : v.toLocaleString("ko-KR") + "만";
+const md = s => s ? `${+s.slice(5, 7)}/${+s.slice(8, 10)}` : "";
+const ymd8 = s => s ? `${s.slice(0, 4)}.${s.slice(4, 6)}` : "—";
+const SVGNS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+
+function showTip(x, y, lines) {
+  tip.replaceChildren();
+  lines.forEach((ln, i) => {
+    const row = el("div");
+    if (ln.key) { const k = el("span", "k"); if (typeof ln.key === "string") k.style.background = ln.key; row.appendChild(k); }
+    row.appendChild(el(i === 0 ? "strong" : "span", null, ln.text));
+    tip.appendChild(row);
+  });
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(x + 12, innerWidth - w - 8) + "px";
+  tip.style.top = Math.max(8, y - h - 10) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function hoverTip(cell, lines) {
+  cell.tabIndex = 0; cell.classList.add("has-tip");
+  cell.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, lines()));
+  cell.addEventListener("pointerleave", hideTip);
+  cell.addEventListener("focus", () => { const r = cell.getBoundingClientRect(); showTip(r.left, r.top, lines()); });
+  cell.addEventListener("blur", hideTip);
+}
+
+// ── 헤더 ──
+document.getElementById("meta").textContent =
+  `매물 기준 ${DATA.latest.slice(0, 16).replace("T", " ")} · 추이 ${DATA.firstDay} 부터 · 관심 가격 ${eok(DATA.range[0])}~${eok(DATA.range[1])}`;
+
+// ── 스파크라인: 일별 최저 호가 (회색 선 + 마지막 점 강조, 호버 크로스헤어) ──
+
+// 시작일 대비 변화 (idx 1 = 최저 호가, 3 = 중앙 호가)
+function sinceStart(series, idx) {
+  const pts = series.filter(p => p[idx] != null);
+  if (pts.length < 2) return null;
+  const a = pts[0][idx], b = pts.at(-1)[idx], d = b - a;
+  if (d === 0) return `${md(pts[0][0])}부터 변동 없음`;
+  const amt = Math.abs(d) >= 10000 ? (Math.round(Math.abs(d) / 100) / 100) + "억" : Math.abs(d).toLocaleString("ko-KR") + "만";
+  return `${md(pts[0][0])}부터 ${d > 0 ? "▲" : "▼"}${amt} (${pct(d / a * 100)})`;
+}
+
+// ── 같은 매물 가격 변동 (지난 7일) ──
+const pct = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+const chgText = w => `인하 ${w.cuts}건 · 인상 ${w.raises}건 · 평균 ${pct(w.avgPct)}`;
+// 같은 매물 지수 그래프: 시작=100, 100 기준선, 변동이 작으면 작게 보이도록 최소 ±0.5 범위
+function indexSpark(ix, W, H) {
+  const P = 4, wrap = el("span", "spark");
+  if (!ix || ix.length < 2) { wrap.appendChild(el("span", "small", "—")); return wrap; }
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("role", "img");
+  const vs = ix.map(p => p[1]);
+  let lo = Math.min(99.5, ...vs), hi = Math.max(100.5, ...vs);
+  const x = i => P + i * (W - 2 * P) / (ix.length - 1);
+  const y = v => H - P - (v - lo) / (hi - lo) * (H - 2 * P);
+  const last = ix.length - 1;
+  svg.setAttribute("aria-label", `같은 매물 지수 ${ix[0][0]} 100 → ${ix[last][0]} ${ix[last][1].toFixed(2)}`);
+  const mk = (n, a) => { const e = document.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+  mk("line", { x1: P, x2: W - P, y1: y(100), y2: y(100), stroke: "var(--axis)", "stroke-width": 1, "stroke-dasharray": "2 3" });
+  mk("path", { d: ix.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(""), fill: "none",
+    stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  mk("circle", { cx: x(last), cy: y(ix[last][1]), r: 3.5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 });
+  const hair = mk("line", { y1: 0, y2: H, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+  const dot = mk("circle", { r: 3.5, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" });
+  mk("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" });
+  svg.addEventListener("pointermove", e => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(last, Math.round((e.clientX - r.left - P) / ((W - 2 * P) / last))));
+    hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(ix[i][1])); dot.setAttribute("visibility", "visible");
+    showTip(e.clientX, e.clientY, [{ text: `${ix[i][1].toFixed(2)}  (시작 대비 ${pct(ix[i][1] - 100)})`, key: true },
+      { text: ix[i][0] + (i ? ` · 전날 대비 ${pct(ix[i][3])} (같은 매물 ${ix[i][2]}건)` : " · 시작일") }]);
+  });
+  svg.addEventListener("pointerleave", () => { hair.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+  wrap.appendChild(svg);
+  return wrap;
+}
+const idxChange = ix => ix && ix.length ? pct(ix.at(-1)[1] - 100) : "—";
+
+(function () {
+  const host = document.getElementById("summary"), ix = DATA.indexAll, w = DATA.weeklyAll;
+  host.appendChild(document.createTextNode("같은 매물 지수 (8개 단지) "));
+  host.appendChild(indexSpark(ix, 150, 30));
+  host.appendChild(el("b", "big", " " + idxChange(ix)));
+  host.appendChild(document.createTextNode(` ${md(ix[0][0])} 이후`));
+  if (w.tracked) {
+    host.appendChild(document.createTextNode("  ·  지난 7일 같은 매물 "));
+    host.appendChild(el("b", null, `${w.tracked}건 중 ${chgText(w)}`));
+  }
+})();
+
+// ── 카드 ──
+const cardsHost = document.getElementById("cards");
+DATA.cards.forEach(c => {
+  const card = el("article", "panel card");
+  const head = el("div", "card-head");
+  head.appendChild(el("h2", null, c.name));
+  head.appendChild(el("span", "sub", c.area));
+  const a = el("a", null, "네이버 부동산 ↗"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; head.appendChild(a);
+  card.appendChild(head);
+
+  const f = el("div", "facts"); const i = c.info;
+  const fact = (label, value, cls) => { const s = el("span", cls); s.appendChild(document.createTextNode(label + " ")); s.appendChild(el("b", null, value)); f.appendChild(s); };
+  fact("용적률", i.far != null ? i.far + "%" : "—", "far");
+  fact("세대수", `${(i.households ?? 0).toLocaleString("ko-KR")}세대`);
+  card.appendChild(f);
+
+  const ixRow = el("div", "idx");
+  ixRow.appendChild(document.createTextNode("같은 매물 지수 "));
+  ixRow.appendChild(indexSpark(c.index, 130, 26));
+  ixRow.appendChild(el("b", null, " " + idxChange(c.index)));
+  if (c.index && c.index.length) ixRow.appendChild(document.createTextNode(` ${md(c.index[0][0])} 이후`));
+  card.appendChild(ixRow);
+
+
+  const t = el("table");
+  const thead = el("thead"); const hr = el("tr");
+  ["평형", "매물", "최저 호가", "중앙 호가", "7일 변동", "KB / 부동산원", "최근 실거래"].forEach(h => {
+    const th = el("th", null, h);
+    hr.appendChild(th);
+  });
+  thead.appendChild(hr); t.appendChild(thead);
+  const tb = el("tbody");
+  c.rows.forEach(r => {
+    const tr = el("tr", r.count ? "" : "empty");
+    const td0 = el("td"); td0.appendChild(document.createTextNode(r.supplyPy != null ? `${r.supplyPy}평` : `전용 ${(r.exclusive / 3.3058).toFixed(1)}평`));
+    td0.appendChild(el("span", "small", [r.exclusive ? `전용 ${(r.exclusive / 3.3058).toFixed(1)}평` : null, r.rooms ? `방${r.rooms}` : null, r.households ? `${r.households}세대` : null].filter(Boolean).join(" · ")));
+    tr.appendChild(td0);
+    const td1 = el("td", null, r.count + "건");
+    if (r.inRange) td1.appendChild(el("span", "tag", `관심 ${r.inRange}`));
+    tr.appendChild(td1);
+    const td2 = el("td");
+    if (r.min != null && r.minUrl) { const l = el("a", null, eok(r.min)); l.href = r.minUrl; l.target = "_blank"; l.rel = "noopener"; td2.appendChild(l); }
+    else td2.appendChild(document.createTextNode(eok(r.min)));
+    if (r.min != null) hoverTip(td2, () => [{ text: eok(r.min) }, { text: r.minWhere }, { text: `평당 ${man(r.ppp)} (공급면적 기준)` },
+      ...(sinceStart(r.series, 1) ? [{ text: `최저 호가 ${sinceStart(r.series, 1)}` }] : []), { text: "클릭하면 네이버 매물로 이동" }]);
+    tr.appendChild(td2);
+    const td3 = el("td"); td3.appendChild(el("span", r.median != null ? "hov" : null, eok(r.median))); tr.appendChild(td3);
+    if (r.median != null) hoverTip(td3, () => [{ text: `${eok(r.median)} 중앙 호가` }, { text: `16억 이하 매물 ${r.count}건의 가운데 값` },
+      ...(sinceStart(r.series, 3) ? [{ text: `중앙 호가 ${sinceStart(r.series, 3)}` }] : [])]);
+    const wa = c.weekly && c.weekly.byArea && c.weekly.byArea[r.area];
+    const tdw = el("td", "wk");
+    if (!wa) tdw.textContent = "—";
+    else {
+      if (!wa.moves.length) tdw.appendChild(el("span", "hov muted", "—"));
+      else {
+        const parts = [wa.cuts ? `▼${wa.cuts}` : null, wa.raises ? `▲${wa.raises}` : null].filter(Boolean).join(" ");
+        tdw.appendChild(el("span", "hov", parts));
+        tdw.appendChild(el("span", "small", pct(wa.avgPct)));
+      }
+      const comp = [wa.newCount ? `신규 ${wa.newCount}건 (평균 ${eok(wa.newAvg)})` : "신규 없음",
+                    wa.goneCount ? `빠짐 ${wa.goneCount}건 (평균 ${eok(wa.goneAvg)})` : "빠짐 없음"].join(" · ");
+      hoverTip(tdw, () => [
+        { text: wa.moves.length ? `같은 매물 인하 ${wa.cuts}건 · 인상 ${wa.raises}건` : "같은 매물 가격 변동 없음" },
+        { text: `${md(c.weekly.from.slice(0, 10))}→${md(c.weekly.to.slice(0, 10))} 계속 나와 있던 매물 ${wa.tracked}건${wa.tracked ? " · 평균 " + pct(wa.avgPct) : ""}` },
+        ...wa.moves.map(m => ({ text: `  ${m.where} · ${eok(m.before)} → ${eok(m.after)} (${pct(m.pct)})${m.relist ? " · 재등록" : ""}` })),
+        { text: `매물 구성 변화: ${comp}` }]);
+    }
+    tr.appendChild(tdw);
+    const td5 = el("td", null, eok(r.kb)); td5.appendChild(el("span", "small", eok(r.reb))); tr.appendChild(td5);
+    const td7 = el("td");
+    if (r.deals.length) {
+      const dd = d => d.date.slice(2).replaceAll("-", ".");
+      td7.appendChild(el("span", "hov", eok(r.deals[0].price)));
+      hoverTip(td7, () => [{ text: eok(r.deals[0].price) }, ...r.deals.map((d, k) => ({ text: `${k ? "" : "최근 "}${dd(d)} · ${d.floor}층 · ${eok(d.price)}` }))]);
+    } else td7.textContent = "—";
+    tr.appendChild(td7);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); card.appendChild(t);
+  const when = el("div", "sub");
+  when.style.marginTop = "8px";
+  when.textContent = `매물 ${String(c.listingsAt || "—").slice(5, 16).replace("T", " ")} · 시세 ${String(c.marketAt || "—").slice(5, 10)} 기준`;
+  card.appendChild(when);
+  cardsHost.appendChild(card);
+});
+
+document.getElementById("note").textContent =
+  `16억 넘는 매물은 빼고, 그 이하 매물이 없는 평형도 뺐습니다. "같은 매물"은 7일 전과 지금 모두 나와 있는 매물(내렸다 다시 올린 재등록 포함, 여러 중개사 중복은 1건)의 호가 변화입니다. "같은 매물 지수"는 시작일을 100으로 놓고, 매일 전날과 오늘 모두 나와 있는 매물의 평균 호가 변동률을 곱해 이은 값입니다. 새로 나오거나 빠진 매물은 반영되지 않아 매물 구성이 바뀌어도 움직이지 않습니다. 평당가는 공급면적 기준입니다. 최근 실거래는 수집된 최근 3건입니다. 생성 ${DATA.generated.replace("T", " ")}.`;
+
+// ── 테마 전환 (OS 설정 위에 덮어쓰기) ──
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+</script>
+</body>
+</html>
