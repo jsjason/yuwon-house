@@ -141,6 +141,23 @@ def collect(cfg: dict, now: datetime, history: list[dict]) -> dict:
             except Exception as e:  # noqa: BLE001
                 rec["marketError"] = f"{type(e).__name__}: {str(e)[:300]}"
         run["complexes"][no] = rec
+
+    # 첫 요청은 브라우저 기동·페이지 안정화까지 포함해 느린 서버에서 제한 시간을 넘기곤 한다
+    # (맨 앞 단지만 TimeoutError 로 빠지는 일이 잦았음) → 실패한 단지는 끝에서 한 번 더
+    for no, rec in run["complexes"].items():
+        if not rec["ok"]:
+            try:
+                rec["listings"] = fetch_listings(no, s.get("trade_type", "A1"))
+                rec["ok"] = True
+                rec["retriedAfter"] = rec.pop("error", None)
+            except Exception as e:  # noqa: BLE001
+                rec["error"] = f"{type(e).__name__}: {str(e)[:300]} (재시도도 실패)"
+        if "marketError" in rec:
+            try:
+                rec["market"] = fetch_market(no)
+                del rec["marketError"]
+            except Exception:  # noqa: BLE001
+                pass
     return run
 
 
